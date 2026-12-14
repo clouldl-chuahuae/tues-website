@@ -55,10 +55,12 @@ $$('#days tbody tr').forEach(tr => tr.addEventListener('click', () => {
 }));
 
 // Date
-$('#date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// Notice and Jack's reply share the previous working day (Mon–Fri only)
+const lastWorkday = (() => { const d = new Date(Date.now() - 864e5); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return d; })();
+$('#date').textContent = lastWorkday.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 // Sent line of the forwarded reply: yesterday, 6:12 PM
-{ const d = new Date(Date.now() - 864e5); $('#sent').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', 18:12'; }
+{ const d = lastWorkday; $('#sent').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', 18:12'; }
 
 // Hidden lines in the blank spaces, set in the mixed ZXX face
 $('#blank').textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');

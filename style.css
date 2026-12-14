@@ -75,7 +75,7 @@ td img{display:block;margin:16px auto;width:170px;height:170px;object-fit:contai
 #body:empty::before{content:"Type your message here.";color:#9aa39e}
 .phr{font-family:"Segoe UI",-apple-system,system-ui,sans-serif;font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center;user-select:none}
 .phr span{border:1px solid #d0d6d2;background:#f7f8f7;border-radius:2px;padding:3px 8px;cursor:pointer;font-family:"Caslon540",Georgia,serif;font-size:13px;color:#444}
-.sign{margin-top:8px}
+.sign{margin-top:28px;margin-bottom:0}.signer{margin-top:0;margin-bottom:28px}
 .fwd{border-left:3px solid #c9d0cc;padding:4px 0 4px 18px;margin:14px 0 26px;color:#2b2d2c}
 .fwd p{margin:0 0 12px}
 .fh{display:grid;grid-template-columns:4.5em 1fr;gap:0 10px;font-size:14px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #d6dbd8}
