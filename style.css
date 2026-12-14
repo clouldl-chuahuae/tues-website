@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .rib select{height:30px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 6px}
 
 main{flex:1;overflow:auto;padding:28px 12px 60px}
-.page{--px:140px;--pt:130px;--pb:140px;position:relative;background:#fff;width:min(960px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
+.page{--px:112px;--pt:100px;--pb:108px;position:relative;background:#fff;width:min(940px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
 
 .logo{font-family:"Caslon540",Georgia,serif;font-size:72px;line-height:1;margin:0 0 34px}
 .dot{display:inline-block;overflow:hidden;width:.17em;height:.17em;border-radius:50%;background:var(--ink);margin-left:.03em;vertical-align:baseline}
@@ -64,7 +64,7 @@ td:first-child,th:first-child{width:5.5em}
 th:last-child,td:last-child{width:46%;text-align:center}
 tbody tr{cursor:pointer}
 tbody tr.picked td{background:var(--pink)}
-td img{display:block;margin:auto;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply;cursor:zoom-in}
+td img{display:block;margin:16px auto;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply;cursor:zoom-in}
 .cap{font-size:13px;color:var(--mute);font-style:italic}
 
 .form{border:1px solid #9aa39e;padding:14px 16px;margin:8px 0 30px}
