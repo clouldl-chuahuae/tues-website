@@ -134,7 +134,7 @@ const fcOff = root => {
   $$('.fcw').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));
   swaps.forEach(w => { if (!w.classList.contains('sel')) { w.classList.remove('fc'); w.textContent = w.dataset.from; } });
 };
-$('#font').addEventListener('change', e => { e.target.value === 'fc' ? fcOn(page) : fcOff(page); });
+$('#font').addEventListener('change', e => { e.target.value === 'fc' ? fcOn(page) : fcOff(page); evenPages(); });
 
 // Copying carries the slogan along
 document.addEventListener('copy', e => {
@@ -145,8 +145,19 @@ document.addEventListener('copy', e => {
   e.preventDefault();
 });
 
+// Every page is as tall as the first one
+const evenPages = () => {
+  pages.forEach(p => { p.style.minHeight = ''; });
+  const h = Math.max(...pages.map(p => p.offsetHeight));
+  pages.forEach(p => { p.style.minHeight = h + 'px'; });
+};
+
 // Page indicator follows scrolling
 const main = $('#main'), pages = $$('.page');
+evenPages();
+window.addEventListener('resize', evenPages);
+document.fonts.ready.then(evenPages);
+$$('#days img').forEach(i => i.addEventListener('load', evenPages));
 main.addEventListener('scroll', () => {
   const mid = main.getBoundingClientRect().top + main.clientHeight / 2;
   let n = 1;
