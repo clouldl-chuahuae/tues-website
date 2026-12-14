@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .rib select{height:30px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 6px}
 
 main{flex:1;overflow:auto;padding:28px 12px 60px}
-.page{background:#fff;width:min(794px,100%);margin:0 auto;padding:72px clamp(20px,9%,84px) 90px;box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
+.page{background:#fff;width:min(1040px,100%);margin:0 auto;padding:72px clamp(20px,8%,96px) 90px;box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
 
 .logo{font-family:"Caslon540",Georgia,serif;font-size:72px;line-height:1;margin:0 0 34px}
 .dot{display:inline-block;overflow:hidden;width:.17em;height:.17em;border-radius:50%;background:var(--ink);margin-left:.03em;vertical-align:baseline}
@@ -37,8 +37,8 @@ main{flex:1;overflow:auto;padding:28px 12px 60px}
 .dot b{font-size:.056em}
 .dot i{font-size:.04em}
 
-.memo{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
-.memo>div{display:grid;grid-template-columns:4em 1fr;gap:2px 8px;align-content:start}
+.memo{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 72px;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.memo>div{display:grid;grid-template-columns:3.5em auto;gap:2px 8px;align-content:start}
 .memo b{font-weight:normal;color:var(--mute)}
 @media(max-width:600px){.memo{grid-template-columns:1fr}}
 h1{font-weight:normal;font-size:24px;margin:0 0 4px}
@@ -56,7 +56,6 @@ p{margin:0 0 6px}
 .swap.sel{font-size:.92em}
 
 /* Word-style broken cross-reference field */
-.err{font-weight:bold;background:#d9d9d9;cursor:pointer;padding:0 1px}
 
 table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
 td,th{border:1px solid #9aa39e;padding:6px 10px;text-align:left;vertical-align:middle;font-weight:normal}
@@ -94,5 +93,7 @@ body.marks p:not(.h)::after,body.marks h2::after,body.marks h1::after{content:"Â
 .rib button[aria-pressed=true]{background:#fff;border-color:var(--mute)}
 /* loupe */
 #loupe{position:fixed;width:220px;height:220px;border-radius:50%;border:2px solid var(--pink);box-shadow:0 4px 16px #0003;background:#fff no-repeat;pointer-events:none;display:none;z-index:40}
+.page+.page{margin-top:28px}
+h2.first{margin-top:0}
 @media(max-width:600px){.page{padding:40px 18px 60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+3){display:none}td img{width:120px;height:120px}#loupe{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){#flood{transition:none}}
