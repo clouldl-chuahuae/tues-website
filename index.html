@@ -14,7 +14,7 @@
 <nav class="bar menu" id="menu">
   <div><span>File</span><div class="drop"><span>New</span><span>Open</span><span>Save</span><span>Print</span></div></div>
   <div><span>Edit</span><div class="drop"><span>Undo</span><span>Cut</span><span>Copy</span><span class="on" id="mSel">Select All<em>Ctrl+A</em></span></div></div>
-  <div><span>View</span><div class="drop"><span>Print Layout</span><span>Ruler</span></div></div>
+  <div><span>View</span><div class="drop"><span>Print Layout</span><span class="on" id="mMarks">Show/Hide ¶</span><span>Ruler</span></div></div>
   <div><span>Insert</span><div class="drop"><span>Picture</span><span>Table</span><span>Cross-reference</span></div></div>
   <div><span>Format</span><div class="drop"><span>Font</span><span>Paragraph</span><span>Styles</span></div></div>
   <div><span>Tools</span><div class="drop"><span>Spelling &amp; Grammar</span><span>Word Count</span></div></div>
@@ -22,8 +22,9 @@
 </nav>
 
 <div class="bar rib">
-  <div class="g"><select aria-label="Font"><option>Caslon 540</option></select><select aria-label="Size"><option>11</option><option>12</option></select></div>
+  <div class="g"><select aria-label="Font" id="font"><option value="office">Office</option><option value="fc">Fight Club</option></select><select aria-label="Size"><option>11</option><option>12</option></select></div>
   <div class="g"><button title="Bold"><b>B</b></button><button title="Italic"><i>I</i></button><button title="Underline"><u>U</u></button></div>
+  <div class="g"><button id="bMarks" title="Show/Hide ¶" aria-pressed="false">¶</button></div>
   <div class="g"><select aria-label="Style"><option>Normal</option><option>Heading 1</option><option>Heading 2</option></select></div>
 </div>
 
@@ -33,10 +34,8 @@
   <div class="logo" aria-label="tues.">tues<span class="dot" aria-hidden="true"><span><b>Lose</b><i>the tie.</i></span></span></div>
 
   <div class="memo">
-    <b>To</b><span>All Staff</span>
-    <b>From</b><span>Human Resources</span>
-    <b>Date</b><span id="date"></span>
-    <b>Re</b><span><span class="swap" data-to="Duress">Dress</span> Code Revision</span>
+    <div><b>To</b><span>All Staff</span><b>From</b><span>Human Resources</span></div>
+    <div><b>Date</b><span id="date"></span><b>Re</b><span><span class="swap" data-to="Duress">Dress</span> Code Revision</span></div>
   </div>
 
   <h1><span class="swap" data-to="Duress">Dress</span> Code Revision Notice</h1>
@@ -44,21 +43,24 @@
 
   <h2>Section 1. Purpose</h2>
   <p>To maintain a consistent professional appearance across all departments, the Company introduces a weekday necktie schedule. Each tie has been selected to reflect the character of its day.</p>
-  <p class="h">You keep the job. You keep the suit. You keep one small thing for yourself.</p>
+  <p class="h">Keep one thing for yourself.</p>
+  <p class="hid">1.1 This clause is not included in the printed copy.</p>
   <p>The designated ties are shown in Figure <span class="err" id="err" title="Update field">Error! Reference source not found.</span></p>
 
   <h2>Section 2. Weekday Tie Schedule</h2>
-  <p>Employees shall wear the designated tie on the corresponding day. Select a row to confirm your schedule.</p>
+  <p>Employees shall wear the designated tie on the corresponding day. Select a row to confirm your schedule. Hover over a figure to inspect the pattern.</p>
   <table id="days">
-    <thead><tr><th>Day</th><th>Designated tie</th></tr></thead>
+    <thead><tr><th>Day</th><th>Designated tie</th><th>Figure</th></tr></thead>
     <tbody></tbody>
   </table>
   <p class="cap">Figure 1. Designated ties. All ties are 100% <span class="swap" data-to="SICK">silk</span>.</p>
-  <p class="h">Nobody checks what is on the back of a tie.</p>
+  <p class="h">Turn it over.</p>
+  <p class="hid">2.1 The reverse side of the tie is not subject to inspection.</p>
 
   <h2>Section 3. Compliance</h2>
   <p>Ties shall be worn at all times on company premises. Ties shall be fastened to the collar and shall not be loosened before 18:00.</p>
   <p class="h">Loosen it anyway.</p>
+  <p class="hid">3.1 Unless it is Tuesday.</p>
 
   <h2>Section 4. Staff Correspondence</h2>
   <p>Employees acknowledging this notice shall reply using the standard form below.</p>
@@ -78,6 +80,7 @@
 </div></main>
 
 <div class="bar status"><span>Page 1 of 1 · <span id="wc"></span> words · English (US)</span><span><label for="zoom">Zoom</label> <input type="range" id="zoom" min="100" max="400" step="10" value="100"> <span id="zv">100%</span></span></div>
+<div id="loupe" aria-hidden="true"></div>
 <div id="flood"><span class="fc">All right, man. Lose the tie.</span></div>
 <script src="app.js"></script>
 </body>

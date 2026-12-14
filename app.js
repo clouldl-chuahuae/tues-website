@@ -14,9 +14,41 @@ const mix = (el, text) => {
 };
 
 // Tie schedule (Mon.–Fri.)
-const days = [['Mon.', 'mon'], ['Tues.', 'tue'], ['Wed.', 'wed'], ['Thurs.', 'thu'], ['Fri.', 'fri']];
-$('#days tbody').innerHTML = days.map(([d, f]) =>
-  `<tr><td>${d}</td><td><img src="img/${f}.jpg" alt="${d} designated tie" loading="lazy"></td></tr>`).join('');
+const days = [
+  ['Mon.', 'mon', 'Regimental stripe tie', 'Navy'],
+  ['Tues.', 'tue', 'Diagonal jacquard tie', 'Charcoal'],
+  ['Wed.', 'wed', 'Micro pattern tie', 'Black'],
+  ['Thurs.', 'thu', 'Monogram foulard tie', 'Slate blue'],
+  ['Fri.', 'fri', 'Letter print tie', 'Black']];
+$('#days tbody').innerHTML = days.map(([d, f, n, c]) =>
+  `<tr><td>${d}</td><td>${n}<br><span class="cap">${c}, 100% silk</span></td><td><img src="img/${f}.jpg" data-lg="img/${f}-lg.jpg" alt="${n}" loading="lazy"></td></tr>`).join('');
+
+// Loupe: look closer at the pattern
+const loupe = $('#loupe');
+const Z = 3.2;
+$$('#days img').forEach(img => {
+  const big = new Image(); big.src = img.dataset.lg;
+  const move = e => {
+    const r = img.getBoundingClientRect();
+    // object-fit: contain -> find drawn area
+    const ar = img.naturalWidth / img.naturalHeight || 1;
+    let w = r.width, h = r.height;
+    if (ar > 1) h = w / ar; else w = h * ar;
+    const ox = r.left + (r.width - w) / 2, oy = r.top + (r.height - h) / 2;
+    const x = (e.clientX - ox) / w, y = (e.clientY - oy) / h;
+    if (x < 0 || x > 1 || y < 0 || y > 1) { loupe.style.display = 'none'; return; }
+    const L = loupe.offsetWidth || 220, bw = w * Z, bh = h * Z;
+    loupe.style.display = 'block';
+    loupe.style.left = (e.clientX - L / 2) + 'px';
+    loupe.style.top = (e.clientY - L / 2) + 'px';
+    loupe.style.backgroundImage = `url(${img.dataset.lg})`;
+    loupe.style.backgroundSize = `${bw}px ${bh}px`;
+    loupe.style.backgroundPosition = `${-(x * bw - L / 2)}px ${-(y * bh - L / 2)}px`;
+  };
+  img.addEventListener('pointermove', move);
+  img.addEventListener('pointerdown', move);
+  img.addEventListener('pointerleave', () => { loupe.style.display = 'none'; });
+});
 $$('#days tbody tr').forEach(tr => tr.addEventListener('click', () => {
   if (!getSelection().isCollapsed) return;
   tr.classList.toggle('picked');
@@ -38,7 +70,6 @@ wc();
 // Swap words: replaced in place while they are inside the selection
 const swaps = $$('.swap');
 swaps.forEach(w => { w.dataset.from = w.textContent; });
-let swapped = new Set();
 document.addEventListener('selectionchange', () => {
   const s = getSelection();
   const r = s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : null;
@@ -47,6 +78,7 @@ document.addEventListener('selectionchange', () => {
     if (on === w.classList.contains('sel')) return;
     w.classList.toggle('sel', on);
     if (on) mix(w, w.dataset.to);
+    else if (page.classList.contains('fcmode')) mix(w, w.dataset.from);
     else { w.classList.remove('fc'); w.textContent = w.dataset.from; }
   });
 });
@@ -81,6 +113,38 @@ menu.addEventListener('click', e => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('#menu')) closeMenus(); });
 $('#mSel').addEventListener('click', () => { closeMenus(); fill('50%', '50%'); });
+
+// Show/Hide pilcrow: reveals hidden clauses
+const bm = $('#bMarks');
+const marks = () => { const v = document.body.classList.toggle('marks'); bm.setAttribute('aria-pressed', v); };
+bm.addEventListener('click', marks);
+$('#mMarks').addEventListener('click', () => { closeMenus(); marks(); });
+
+// Font switch: Office / Fight Club
+const fcOn = root => {
+  root.classList.add('fcmode');
+  swaps.forEach(w => { if (!w.classList.contains('sel')) mix(w, w.dataset.from); });
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest('.fc,[contenteditable],.dot,.swap,script') || !n.data.trim()
+      ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  nodes.forEach(n => { const w = document.createElement('span'); w.className = 'fcw'; mix(w, n.data); n.replaceWith(w); });
+};
+const fcOff = root => {
+  root.classList.remove('fcmode');
+  $$('.fcw').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));
+  swaps.forEach(w => { if (!w.classList.contains('sel')) { w.classList.remove('fc'); w.textContent = w.dataset.from; } });
+};
+$('#font').addEventListener('change', e => { e.target.value === 'fc' ? fcOn(page) : fcOff(page); });
+
+// Copying carries the slogan along
+document.addEventListener('copy', e => {
+  if (e.target.closest && e.target.closest('[contenteditable]')) return;
+  const t = getSelection().toString();
+  if (!t) return;
+  e.clipboardData.setData('text/plain', t + '\n\nAll right, man. Lose the tie.');
+  e.preventDefault();
+});
 
 // Zoom
 $('#zoom').addEventListener('input', e => {

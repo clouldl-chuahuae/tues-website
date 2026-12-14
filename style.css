@@ -1,6 +1,5 @@
 @font-face{font-family:"Caslon540";src:url(fonts/caslon540.otf) format("opentype");font-display:block}
 @font-face{font-family:"ZXXCamo";src:url(fonts/zxx-camo.otf) format("opentype")}
-@font-face{font-family:"ZXXFalse";src:url(fonts/zxx-false.otf) format("opentype")}
 @font-face{font-family:"ZXXNoise";src:url(fonts/zxx-noise.otf) format("opentype")}
 @font-face{font-family:"ZXXXed";src:url(fonts/zxx-xed.otf) format("opentype")}
 
@@ -38,8 +37,10 @@ main{flex:1;overflow:auto;padding:28px 12px 60px}
 .dot b{font-size:.056em}
 .dot i{font-size:.04em}
 
-.memo{display:grid;grid-template-columns:5.5em 1fr;gap:2px 10px;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.memo{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:15px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.memo>div{display:grid;grid-template-columns:4em 1fr;gap:2px 8px;align-content:start}
 .memo b{font-weight:normal;color:var(--mute)}
+@media(max-width:600px){.memo{grid-template-columns:1fr}}
 h1{font-weight:normal;font-size:24px;margin:0 0 4px}
 h2{font-weight:normal;font-size:17px;margin:26px 0 6px;text-decoration:underline;text-underline-offset:3px}
 p{margin:0 0 6px}
@@ -47,10 +48,9 @@ p{margin:0 0 6px}
 /* hidden text: paper-coloured, appears only when selected */
 .h{color:#fff;min-height:1.6em}
 .h::selection,.h *::selection{color:#000;background:var(--pink)}
-.fc span:nth-child(4n+1){font-family:"ZXXNoise",sans-serif}
-.fc span:nth-child(4n+2){font-family:"ZXXCamo",sans-serif}
-.fc span:nth-child(4n+3){font-family:"ZXXXed",sans-serif}
-.fc span:nth-child(4n){font-family:"ZXXFalse",sans-serif}
+.fc span:nth-child(3n+1){font-family:"ZXXNoise",sans-serif}
+.fc span:nth-child(3n+2){font-family:"ZXXCamo",sans-serif}
+.fc span:nth-child(3n){font-family:"ZXXXed",sans-serif}
 
 /* swap words: replaced in place while selected */
 .swap.sel{font-size:.92em}
@@ -58,14 +58,14 @@ p{margin:0 0 6px}
 /* Word-style broken cross-reference field */
 .err{font-weight:bold;background:#d9d9d9;cursor:pointer;padding:0 1px}
 
-table{border-collapse:collapse;width:auto;min-width:60%;font-size:15px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
 td,th{border:1px solid #9aa39e;padding:6px 10px;text-align:left;vertical-align:middle;font-weight:normal}
 th{background:#f2f4f3}
-td:first-child,th:first-child{width:7em}
-td:last-child{padding:4px 40px 4px 14px}
+td:first-child,th:first-child{width:5.5em}
+th:last-child,td:last-child{width:46%;text-align:center}
 tbody tr{cursor:pointer}
 tbody tr.picked td{background:var(--pink)}
-td img{display:block;height:120px;width:auto;mix-blend-mode:multiply}
+td img{display:block;margin:auto;width:170px;height:170px;object-fit:contain;mix-blend-mode:multiply;cursor:zoom-in}
 .cap{font-size:13px;color:var(--mute);font-style:italic}
 
 .form{border:1px solid #9aa39e;padding:14px 16px;margin:8px 0 30px}
@@ -87,5 +87,12 @@ td img{display:block;height:120px;width:auto;mix-blend-mode:multiply}
 #flood.on{clip-path:circle(150% at var(--x,50%) var(--y,50%));pointer-events:auto}
 #flood .fc{font-size:14px;color:#000;letter-spacing:.04em}
 
-@media(max-width:600px){.page{padding:40px 18px 60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+2){display:none}td img{height:110px}}
+/* hidden clauses shown by the pilcrow button */
+.hid{display:none;text-decoration:underline dotted var(--pink) 1.5px;text-underline-offset:4px}
+body.marks .hid{display:block}
+body.marks p:not(.h)::after,body.marks h2::after,body.marks h1::after{content:"¶";color:#9fb0a7;font-family:Arial,sans-serif;font-size:.8em;margin-left:2px}
+.rib button[aria-pressed=true]{background:#fff;border-color:var(--mute)}
+/* loupe */
+#loupe{position:fixed;width:220px;height:220px;border-radius:50%;border:2px solid var(--pink);box-shadow:0 4px 16px #0003;background:#fff no-repeat;pointer-events:none;display:none;z-index:40}
+@media(max-width:600px){.page{padding:40px 18px 60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+3){display:none}td img{width:120px;height:120px}#loupe{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){#flood{transition:none}}
