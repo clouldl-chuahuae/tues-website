@@ -100,10 +100,10 @@ body.marks p:not(.h)::after,body.marks h2::after,body.marks h1::after{content:"Â
 .page+.page{margin-top:28px}
 /* Word-style text boundary corner marks */
 .crop{position:absolute;width:28px;height:28px;border:0 solid #a9a9a9;pointer-events:none}
-.crop.tl{left:calc(var(--px) - 28px);top:calc(var(--pt) - 28px);border-right-width:1px;border-bottom-width:1px}
-.crop.tr{right:calc(var(--px) - 28px);top:calc(var(--pt) - 28px);border-left-width:1px;border-bottom-width:1px}
-.crop.bl{left:calc(var(--px) - 28px);bottom:calc(var(--pb) - 28px);border-right-width:1px;border-top-width:1px}
-.crop.br{right:calc(var(--px) - 28px);bottom:calc(var(--pb) - 28px);border-left-width:1px;border-top-width:1px}
+.crop.tl{left:calc(var(--px) - 28px - 16px);top:calc(var(--pt) - 28px - 16px);border-right-width:1px;border-bottom-width:1px}
+.crop.tr{right:calc(var(--px) - 28px - 16px);top:calc(var(--pt) - 28px - 16px);border-left-width:1px;border-bottom-width:1px}
+.crop.bl{left:calc(var(--px) - 28px - 16px);bottom:calc(var(--pb) - 28px - 16px);border-right-width:1px;border-top-width:1px}
+.crop.br{right:calc(var(--px) - 28px - 16px);bottom:calc(var(--pb) - 28px - 16px);border-left-width:1px;border-top-width:1px}
 h2.first{margin-top:0}
 @media(max-width:760px){.page{--px:28px}}
 @media(max-width:600px){.page{--px:18px;--pt:40px;--pb:60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+3){display:none}td img{width:120px;height:120px}#loupe{width:160px;height:160px}}
