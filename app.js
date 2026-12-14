@@ -154,6 +154,7 @@ const evenPages = () => {
 
 // Page indicator follows scrolling
 const main = $('#main'), pages = $$('.page');
+pages.forEach(p => ['tl', 'tr', 'bl', 'br'].forEach(c => { const m = document.createElement('i'); m.className = 'crop ' + c; m.setAttribute('aria-hidden', 'true'); p.append(m); }));
 evenPages();
 window.addEventListener('resize', evenPages);
 document.fonts.ready.then(evenPages);

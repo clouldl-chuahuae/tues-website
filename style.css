@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .rib select{height:30px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 6px}
 
 main{flex:1;overflow:auto;padding:28px 12px 60px}
-.page{background:#fff;width:min(900px,100%);margin:0 auto;padding:72px clamp(20px,8%,96px) 90px;box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
+.page{--px:96px;--pt:72px;--pb:90px;position:relative;background:#fff;width:min(900px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:16px;line-height:1.6;caret-color:var(--pink)}
 
 .logo{font-family:"Caslon540",Georgia,serif;font-size:72px;line-height:1;margin:0 0 34px}
 .dot{display:inline-block;overflow:hidden;width:.17em;height:.17em;border-radius:50%;background:var(--ink);margin-left:.03em;vertical-align:baseline}
@@ -94,6 +94,13 @@ body.marks p:not(.h)::after,body.marks h2::after,body.marks h1::after{content:"Â
 /* loupe */
 #loupe{position:fixed;width:220px;height:220px;border-radius:50%;border:2px solid var(--pink);box-shadow:0 4px 16px #0003;background:#fff no-repeat;pointer-events:none;display:none;z-index:40}
 .page+.page{margin-top:28px}
+/* Word-style text boundary corner marks */
+.crop{position:absolute;width:28px;height:28px;border:0 solid #a9a9a9;pointer-events:none}
+.crop.tl{left:calc(var(--px) - 28px);top:calc(var(--pt) - 28px);border-right-width:1px;border-bottom-width:1px}
+.crop.tr{right:calc(var(--px) - 28px);top:calc(var(--pt) - 28px);border-left-width:1px;border-bottom-width:1px}
+.crop.bl{left:calc(var(--px) - 28px);bottom:calc(var(--pb) - 28px);border-right-width:1px;border-top-width:1px}
+.crop.br{right:calc(var(--px) - 28px);bottom:calc(var(--pb) - 28px);border-left-width:1px;border-top-width:1px}
 h2.first{margin-top:0}
-@media(max-width:600px){.page{padding:40px 18px 60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+3){display:none}td img{width:120px;height:120px}#loupe{width:160px;height:160px}}
+@media(max-width:760px){.page{--px:28px}}
+@media(max-width:600px){.page{--px:18px;--pt:40px;--pb:60px;font-size:15px}.logo{font-size:48px}.rib .g:nth-child(n+3){display:none}td img{width:120px;height:120px}#loupe{width:160px;height:160px}}
 @media(prefers-reduced-motion:reduce){#flood{transition:none}}
