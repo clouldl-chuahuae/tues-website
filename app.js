@@ -57,6 +57,9 @@ $$('#days tbody tr').forEach(tr => tr.addEventListener('click', () => {
 // Date
 $('#date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+// Sent line of the forwarded reply: yesterday, 6:12 PM
+{ const d = new Date(Date.now() - 864e5); $('#sent').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', 18:12'; }
+
 // Hidden lines in the blank spaces, set in the mixed ZXX face
 $('#blank').textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');
 $$('.h').forEach(el => mix(el, el.textContent));
