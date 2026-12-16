@@ -31,7 +31,7 @@ main{flex:1;overflow:auto;padding:28px 12px 60px;transition:background-color .4s
 body.fctheme main{background:var(--pink)}
 .page{--px:112px;--pt:100px;--pb:108px;position:relative;background:#fff;width:min(940px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:17px;line-height:1.6;caret-color:var(--pink)}
 
-.logo{position:relative;left:-6px;height:52px;margin:0 0 24px;--h:52px}
+.logo{position:relative;left:-3px;height:52px;margin:0 0 24px;--h:52px}
 .logo .word{display:block;height:100%;width:auto}
 /* dot sits where the original artwork puts it: 14875/5239 of the height to the right, bottom-aligned */
 .logo .dot{position:absolute;left:calc(var(--h) * 14875 / 5239);bottom:0;height:calc(var(--h) * 788 / 5239);width:auto}
