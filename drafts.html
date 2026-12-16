@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafts · Re: Dress Code Revision</title>
+<meta property="og:title" content="Drafts · Re: Dress Code Revision">
+<meta property="og:description" content="Replies to the dress code revision, kept in Drafts.">
+<meta property="og:image" content="https://tues-website.vercel.app/img/og.png">
+<style>
+@font-face{font-family:"Caslon540";src:url(fonts/caslon540.otf) format("opentype");font-display:block}
+@font-face{font-family:"TuesExp";src:url(fonts/tues-experience.woff2) format("woff2");font-display:block}
+:root{--pink:#FF008E;--ui:#dfe5e1;--ui2:#cfd7d2;--line:#b9c3bd;--ink:#1d1f1e;--mute:#5f6863}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ui);color:var(--ink);font:13px/1.4 "Segoe UI",-apple-system,system-ui,sans-serif;display:flex;flex-direction:column}
+::selection{background:var(--pink);color:#000}
+.title{background:var(--ui2);display:flex;justify-content:space-between;padding:4px 10px;font-size:12px;color:var(--mute)}
+.title a{color:var(--mute)}
+.wrap{flex:1;display:grid;grid-template-columns:200px 1fr;min-height:0}
+nav{border-right:1px solid var(--line);padding:14px 0;background:#e9eeeb}
+nav span,nav a{display:flex;justify-content:space-between;padding:6px 18px;color:#9aa39e;text-decoration:none}
+nav .on{background:#fff;color:var(--ink);border-left:3px solid var(--pink);padding-left:15px}
+nav a.on2{color:var(--ink)}
+main{overflow:auto;background:#fff}
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:18px 24px 12px;border-bottom:1px solid #d6dbd8}
+.head h1{font:normal 22px "Caslon540",Georgia,serif;margin:0}
+.head a{color:var(--ink);border:1px solid #9aa39e;background:#f2f4f3;padding:6px 12px;border-radius:2px;text-decoration:none}
+.head a:hover{background:var(--pink);border-color:var(--pink)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:grid;grid-template-columns:150px 1fr 120px;gap:16px;align-items:baseline;padding:12px 24px;border-bottom:1px solid #eceeed;color:inherit;text-decoration:none}
+li a:hover{background:#f6f8f7}
+li a:active,li a:focus-visible{background:var(--pink);outline:none}
+.from{color:var(--mute)}
+.sub{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"TuesExp","Caslon540",Georgia,serif;font-size:16px}
+.sub b{font-family:"Caslon540",Georgia,serif;font-weight:normal;margin-right:8px}
+.time{color:var(--mute);text-align:right;font-size:12px}
+.msg{padding:40px 24px;color:var(--mute);font-family:"Caslon540",Georgia,serif;font-size:16px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{display:none}li a{grid-template-columns:1fr auto}.from{display:none}.sub{grid-column:1/-1;grid-row:2;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="title"><span>Drafts — Staff Mail</span><a href="./">Back to the notice</a></div>
+<div class="wrap">
+  <nav aria-label="Folders"><span>Inbox</span><span class="on">Drafts <em id="n"></em></span><span>Sent</span><span>Archive</span><span>Junk</span></nav>
+  <main>
+    <div class="head"><h1>Drafts</h1><a href="./#reply">New reply</a></div>
+    <ul id="list"></ul>
+    <p class="msg" id="msg">Loading…</p>
+  </main>
+</div>
+<script src="db.js"></script>
+<script>
+{
+  const list = document.getElementById('list'), msg = document.getElementById('msg');
+  const ago = d => {
+    const s = (Date.now() - d) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  };
+  TuesDB.list(100).then(rows => {
+    document.getElementById('n').textContent = rows.length || '';
+    if (!rows.length) { msg.textContent = 'No drafts yet. Be the first to reply.'; return; }
+    msg.remove();
+    rows.forEach(r => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = 'share.html?id=' + r.id;
+      const from = document.createElement('span'); from.className = 'from'; from.textContent = 'Employee #' + String(r.id).padStart(4, '0');
+      const sub = document.createElement('span'); sub.className = 'sub';
+      const b = document.createElement('b'); b.textContent = 'Re: Dress Code Revision';
+      sub.append(b, document.createTextNode(r.body.replace(/\s+/g, ' ')));
+      const t = document.createElement('span'); t.className = 'time'; t.textContent = ago(new Date(r.created_at));
+      a.append(from, sub, t); li.append(a); list.append(li);
+    });
+  }).catch(() => { msg.textContent = 'Drafts could not be loaded. Try again in a moment.'; });
+}
+</script>
+</body>
+</html>
