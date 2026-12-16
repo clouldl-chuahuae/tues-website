@@ -84,7 +84,7 @@ td img{display:block;margin:18px auto;width:100%;max-width:300px;height:250px;ob
 
 #flood{position:fixed;inset:0;background:var(--pink);display:flex;align-items:center;justify-content:center;z-index:50;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.6,0,.3,1);pointer-events:none}
 #flood.on{clip-path:circle(150% at var(--x,50%) var(--y,50%));pointer-events:auto}
-#flood .fc{font-size:var(--fit,48px);line-height:1.08;transform:translate(.11em,-.04em);color:#000;text-transform:uppercase;white-space:pre;text-align:center}
+#flood .fc{font-size:var(--fit,48px);line-height:1.08;transform:translate(.11em,-.2em);color:#000;text-transform:uppercase;white-space:pre;text-align:center}
 
 /* hidden clauses shown by the pilcrow button */
 .hid{display:none;text-decoration:underline dotted var(--pink) 1.5px;text-underline-offset:4px}
