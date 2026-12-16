@@ -28,10 +28,10 @@
 </nav>
 
 <div class="bar rib">
-  <div class="g"><select aria-label="Font" id="font"><option value="office">Office</option><option value="fc">Fight Club</option></select><select aria-label="Size" disabled><option>12</option></select></div>
+  <div class="g"><select aria-label="Font" id="font"><option value="office">Office</option><option value="fc">Fight Club</option></select><select aria-label="Size" class="inert" tabindex="-1"><option>12</option></select></div>
   <div class="g"><button title="Bold"><b>B</b></button><button title="Italic"><i>I</i></button><button title="Underline"><u>U</u></button></div>
   <div class="g"><button id="bMarks" title="Show/Hide ¶" aria-pressed="false">¶</button></div>
-  <div class="g"><select aria-label="Style" disabled><option>Normal</option></select></div>
+  <div class="g"><select aria-label="Style" class="inert" tabindex="-1"><option>Normal</option></select></div>
 </div>
 
 <main id="main"><div id="zw">
@@ -107,6 +107,7 @@
 <div id="flood"><span class="fc">All right, man. Lose the tie.</span></div>
 <div id="lock" aria-live="off"><div id="lockText"></div><div id="lockTyped" aria-hidden="true"></div><input id="lockIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type to unlock"></div>
 <div id="toast" role="status"></div>
+<div id="blackout" aria-hidden="true"></div>
 <script src="db.js"></script>
 <script src="app.js"></script>
 </body>

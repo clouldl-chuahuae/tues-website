@@ -24,7 +24,7 @@ button,select,input{font:inherit;color:inherit}
 .rib .g{display:flex;gap:2px;align-items:center;padding-right:8px;border-right:1px solid var(--line)}
 .rib button{border:1px solid transparent;background:none;min-width:30px;height:30px;border-radius:3px;cursor:pointer}
 .rib button:hover{border-color:var(--line);background:#fff}
-.rib select:disabled{color:#8b948f;background:#eef1ef;cursor:not-allowed}
+.rib select.inert{pointer-events:none}
 .rib select{height:30px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 6px}
 
 main{flex:1;overflow:auto;padding:28px 12px 60px;transition:background-color .4s}
@@ -84,7 +84,7 @@ td img{display:block;margin:18px auto;width:100%;max-width:300px;height:250px;ob
 
 #flood{position:fixed;inset:0;background:var(--pink);display:flex;align-items:center;justify-content:center;z-index:50;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .6s cubic-bezier(.6,0,.3,1);pointer-events:none}
 #flood.on{clip-path:circle(150% at var(--x,50%) var(--y,50%));pointer-events:auto}
-#flood .fc{font-size:var(--fit,48px);line-height:1.05;color:#000;text-transform:uppercase;white-space:nowrap}
+#flood .fc{font-size:var(--fit,48px);line-height:1.08;color:#000;text-transform:uppercase;white-space:pre;text-align:center}
 
 /* hidden clauses shown by the pilcrow button */
 .hid{display:none;text-decoration:underline dotted var(--pink) 1.5px;text-underline-offset:4px}
@@ -130,7 +130,7 @@ body.fctheme td img{max-width:100%;height:270px;margin:0 auto}
 .drop a{display:flex;padding:6px 14px;color:var(--ink);text-decoration:none}
 .drop a:hover{background:var(--ui)}
 #share:disabled{opacity:.6;cursor:progress}
-.ph{white-space:nowrap}
+.ph{display:inline-block;white-space:nowrap}
 /* magnifier glass from the status bar */
 #glass{border:1px solid transparent;background:none;border-radius:3px;width:26px;height:22px;margin-left:6px;cursor:pointer;color:var(--mute);vertical-align:middle;display:inline-flex;align-items:center;justify-content:center}
 #glass:hover{border-color:var(--line);background:#fff}
@@ -140,3 +140,9 @@ body.glass #zw{cursor:none}
 #lens .in{position:absolute;left:0;top:0;transform-origin:0 0}
 #lens .in .page{box-shadow:none}
 #lens .ref{position:absolute;inset:0;background:#fff url(img/logo-dot-ref.jpg) center/130% no-repeat;opacity:0;transition:opacity .25s}
+#blackout{position:fixed;inset:0;background:#000;z-index:80;display:none;pointer-events:none}
+#blackout.on{display:block}
+/* Fight Club table: no tie names, the photo takes their place */
+body.fctheme #days th:nth-child(2),body.fctheme #days td:nth-child(2){display:none}
+body.fctheme #days th:last-child,body.fctheme #days td:last-child{width:auto}
+body.fctheme td img{cursor:default}

@@ -27,7 +27,7 @@ const stainImg = new Image(); stainImg.src = 'img/wed-stain-lg.jpg';
 tieImgs.forEach(img => {
   const big = new Image(); big.src = img.dataset.lg;
   const move = e => {
-    if (document.body.classList.contains('glass')) { loupe.style.display = 'none'; return; }
+    if (document.body.classList.contains('glass') || isFC()) { loupe.style.display = 'none'; return; }
     const r = img.getBoundingClientRect();
     const ar = img.naturalWidth / img.naturalHeight || 1;
     let w = r.width, h = r.height;
@@ -47,11 +47,12 @@ tieImgs.forEach(img => {
       const [sx, sy] = STAIN[isFC() ? 'fc' : 'office'];
       const d = Math.hypot((x - sx) * w, (y - sy) * h);
       const o = Math.min(1, Math.max(0, (70 - d) / 45));
-      // the whole stain (and every word in it) fits inside the lens
-      const sw = L * 1.45;
+      // the stained close-up pans with the pointer, kept wide enough that the whole stain still fits
+      const sw = L * 1.6, k = 3;
+      const clamp = v => Math.min(0, Math.max(L - sw, v));
       stainLayer.style.backgroundImage = 'url(img/wed-stain-lg.jpg)';
       stainLayer.style.backgroundSize = `${sw}px ${sw}px`;
-      stainLayer.style.backgroundPosition = `${-(0.43 * sw - L / 2)}px ${-(0.5 * sw - L / 2)}px`;
+      stainLayer.style.backgroundPosition = `${clamp(-(0.43 * sw - L / 2) - (x - sx) * w * k)}px ${clamp(-(0.5 * sw - L / 2) - (y - sy) * h * k)}px`;
       stainLayer.style.opacity = o;
     } else stainLayer.style.opacity = 0;
   };
@@ -73,7 +74,7 @@ $('#sent').textContent = lastWorkday.toLocaleDateString('en-GB', { weekday: 'lon
 const blank = $('#blank');
 blank.textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');
 $$('.h').forEach(el => mix(el, el.textContent));
-mix($('#flood .fc'), $('#flood .fc').textContent);
+mix($('#flood .fc'), 'All right, man,\nLose the tie.');
 
 // Word count
 const page = $('#zw');
@@ -118,7 +119,7 @@ const fit = (el, text, share, max) => {
   m.remove(); el.style.setProperty('--fit', px + 'px');
 };
 const fill = (x, y) => {
-  fit(flood, 'All right, man. Lose the tie.', 0.8, 110);
+  fit(flood, 'All right, man,', 0.42, 90);
   flood.style.setProperty('--x', x);
   flood.style.setProperty('--y', y);
   flood.classList.add('on');
@@ -156,6 +157,8 @@ $('#mMarks').addEventListener('click', () => { closeMenus(); marks(); });
 // Theme switch: Office / Fight Club (font, desk colour, tie photos)
 $('#font').addEventListener('change', e => {
   const fc = e.target.value === 'fc';
+  // going to Fight Club, the screen drops to black for a frame, like a lag
+  if (fc) { const b = $('#blackout'); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 110); }
   document.body.classList.toggle('fctheme', fc);
   page.classList.toggle('fcmode', fc);
   pages.forEach(p => p.classList.toggle('fcmode', fc));
