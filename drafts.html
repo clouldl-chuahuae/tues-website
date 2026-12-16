@@ -4,77 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drafts · Re: Dress Code Revision</title>
-<meta property="og:title" content="Drafts · Re: Dress Code Revision">
-<meta property="og:description" content="Replies to the dress code revision, kept in Drafts.">
+<meta name="description" content="Replies to the dress code revision, kept in Drafts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Re: Dress Code Revision">
+<meta property="og:description" content="A reply has been saved to Drafts.">
 <meta property="og:image" content="https://tues-website.vercel.app/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/tues-experience.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Caslon540";src:url(fonts/caslon540.otf) format("opentype");font-display:block}
 @font-face{font-family:"TuesExp";src:url(fonts/tues-experience.woff2) format("woff2");font-display:block}
-:root{--pink:#FF008E;--ui:#dfe5e1;--ui2:#cfd7d2;--line:#b9c3bd;--ink:#1d1f1e;--mute:#5f6863}
+:root{--pink:#FF008E;--top:#d3dbd7;--rail:#eef1f0;--line:#e1e4e3;--ink:#1d1f1e;--mute:#616966;--off:#a3aaa7;--sel:#dbe3df}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--ui);color:var(--ink);font:13px/1.4 "Segoe UI",-apple-system,system-ui,sans-serif;display:flex;flex-direction:column}
+body{color:var(--ink);font:14px/1.4 "Segoe UI",-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;background:#fff}
 ::selection{background:var(--pink);color:#000}
-.title{background:var(--ui2);display:flex;justify-content:space-between;padding:4px 10px;font-size:12px;color:var(--mute)}
-.title a{color:var(--mute)}
-.wrap{flex:1;display:grid;grid-template-columns:200px 1fr;min-height:0}
-nav{border-right:1px solid var(--line);padding:14px 0;background:#e9eeeb}
-nav span,nav a{display:flex;justify-content:space-between;padding:6px 18px;color:#9aa39e;text-decoration:none}
-nav .on{background:#fff;color:var(--ink);border-left:3px solid var(--pink);padding-left:15px}
-nav a.on2{color:var(--ink)}
-main{overflow:auto;background:#fff}
-.head{display:flex;justify-content:space-between;align-items:baseline;padding:18px 24px 12px;border-bottom:1px solid #d6dbd8}
-.head h1{font:normal 22px "Caslon540",Georgia,serif;margin:0}
-.head a{color:var(--ink);border:1px solid #9aa39e;background:#f2f4f3;padding:6px 12px;border-radius:2px;text-decoration:none}
-.head a:hover{background:var(--pink);border-color:var(--pink)}
+button{font:inherit;color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+
+/* top bar */
+.top{height:58px;background:var(--top);display:flex;align-items:center;gap:18px;padding:0 16px 0 10px;flex:none}
+.waffle{color:#7d8682;padding:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px 10px 4px 6px;border-radius:4px}
+.brand:hover{background:#c6d0cb}
+.brand .logo{position:relative;height:26px;display:block}
+.brand .logo img.word{height:100%;display:block}
+.brand .logo img.dot{position:absolute;left:calc(26px * 14875 / 5239);bottom:0;height:calc(26px * 788 / 5239)}
+.brand small{font-size:12px;color:var(--mute);border-left:1px solid #aab4af;padding-left:10px}
+.search{flex:0 1 410px;height:36px;border-radius:4px;background:#eef1f0;display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--off);margin-left:12px}
+.me{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #9ca6a1;color:#7d8682;display:grid;place-items:center;font-size:12px}
+
+/* tabs + ribbon */
+.tabs{display:flex;gap:30px;justify-content:center;padding:10px 0 6px;font-size:15px;color:var(--off);flex:none}
+.tabs .on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink);padding-bottom:4px}
+.ribbon{margin:0 14px 8px 62px;border-radius:6px;box-shadow:0 1px 3px #0002;display:flex;align-items:center;gap:6px;padding:6px 12px;color:var(--off);overflow:hidden;flex:none;white-space:nowrap}
+.ribbon .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.fbox{height:28px;border:1px solid #cfd5d2;border-radius:2px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;color:var(--mute);font-size:14px;gap:8px}
+.fbox.f{width:136px}.fbox.s{width:72px}
+.ribbon b,.ribbon i,.ribbon u,.ribbon s{font-size:16px;width:28px;text-align:center;color:var(--off)}
+
+/* body */
+.wrap{flex:1;display:grid;grid-template-columns:52px 240px 1fr;min-height:0}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:16px;color:var(--off)}
+.rail .on{color:var(--ink)}
+.folders{padding:8px 12px 20px 14px;overflow:auto}
+.new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:36px;border:0;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;margin:4px 0 14px;font-weight:600}
+.new:hover{background:var(--pink);color:#000}
+.grp{display:flex;align-items:center;gap:10px;font-weight:600;padding:10px 6px;color:var(--ink)}
+.grp svg{width:12px;height:12px}
+.f-item{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 32px;border-radius:4px;color:var(--mute);text-decoration:none}
+.f-item em{margin-left:auto;font-style:normal;font-size:13px}
+.f-item.on{background:var(--sel);color:var(--ink);font-weight:600}
+a.f-item:hover{background:#eef1f0}
+.f-link{display:block;padding:8px 14px 8px 58px;color:#8f9793;font-size:14px}
+
+/* reading / compose pane */
+.pane{border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tobtn{border:1px solid #cfd5d2;border-radius:3px;padding:5px 12px;font-weight:600;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfd5d2;border-radius:3px;padding:3px 8px}
+.chip span{color:var(--off)}
+.cc{margin-left:auto;color:var(--off);font-size:13px}
+.subj{padding:14px;border-bottom:1px solid var(--line);font-size:15px}
+.fmt{display:flex;align-items:center;gap:6px;padding:8px 14px;color:var(--off);overflow:hidden;white-space:nowrap}
+.acts{display:flex;align-items:center;gap:14px;padding:8px 14px 16px;color:var(--off)}
+.send{display:flex;border-radius:3px;overflow:hidden;background:#e6e9e8;color:#b0b6b3}
+.send span{padding:7px 14px}.send span+span{border-left:1px solid #d4d8d6;padding:7px 9px}
+.discard{border:1px solid #cfd5d2;border-radius:3px;padding:6px 18px;color:var(--off);background:#fff}
+.saved{margin-left:auto;font-size:12px;color:var(--mute)}
+.ttabs{display:flex;gap:10px;padding:10px 14px 0;border-top:1px solid var(--line);background:#fafbfb}
+.ttab{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-bottom:0;background:#f0f2f1;color:var(--mute);border-radius:3px 3px 0 0;text-decoration:none;font-size:14px}
+.ttab.on{background:#fff;color:var(--ink)}
+.ttab svg{width:14px;height:14px}
+#msg{padding:22px 18px 60px;font-family:"TuesExp","Caslon540",Georgia,serif;font-size:19px;line-height:1.6;white-space:pre-wrap;overflow-wrap:break-word;border-top:1px solid var(--line);flex:1}
+.ph{white-space:nowrap}
+
+/* list view */
+.lhead{display:flex;align-items:baseline;gap:12px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.lhead h1{font:600 18px "Segoe UI",-apple-system,system-ui,sans-serif;margin:0}
+.lhead span{color:var(--mute);font-size:13px}
 ul{list-style:none;margin:0;padding:0}
-li a{display:grid;grid-template-columns:150px 1fr 120px;gap:16px;align-items:baseline;padding:12px 24px;border-bottom:1px solid #eceeed;color:inherit;text-decoration:none}
-li a:hover{background:#f6f8f7}
-li a:active,li a:focus-visible{background:var(--pink);outline:none}
-.from{color:var(--mute)}
-.sub{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"TuesExp","Caslon540",Georgia,serif;font-size:16px}
-.sub b{font-family:"Caslon540",Georgia,serif;font-weight:normal;margin-right:8px}
-.time{color:var(--mute);text-align:right;font-size:12px}
-.msg{padding:40px 24px;color:var(--mute);font-family:"Caslon540",Georgia,serif;font-size:16px}
-@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{display:none}li a{grid-template-columns:1fr auto}.from{display:none}.sub{grid-column:1/-1;grid-row:2;white-space:normal}}
+li a{display:grid;grid-template-columns:22px 1fr 90px;gap:4px 12px;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none;border-left:3px solid transparent}
+li a:hover{background:#f5f7f6;border-left-color:var(--pink)}
+li svg{color:var(--off);margin-top:2px}
+.who{font-weight:600;color:#b4007a}
+.who em{font-style:normal;color:#b4007a;font-weight:400;margin-right:6px}
+.time{color:var(--mute);font-size:12px;text-align:right}
+.prev{grid-column:2/-1;color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:"TuesExp","Caslon540",Georgia,serif;font-size:16px}
+.note{padding:40px 18px;color:var(--mute)}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}.rail,.folders,.tabs,.ribbon,.search,.fmt{display:none}.mobile-new{display:flex!important}}
+.mobile-new{display:none;margin-left:auto;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;padding:7px 12px;border-radius:4px;font-weight:600;font-size:13px}
 </style>
 </head>
 <body>
-<div class="title"><span>Drafts — Staff Mail</span><a href="./">Back to the notice</a></div>
-<div class="wrap">
-  <nav aria-label="Folders"><span>Inbox</span><span class="on">Drafts <em id="n"></em></span><span>Sent</span><span>Archive</span><span>Junk</span></nav>
-  <main>
-    <div class="head"><h1>Drafts</h1><a href="./#reply">New reply</a></div>
-    <ul id="list"></ul>
-    <p class="msg" id="msg">Loading…</p>
-  </main>
+<header class="top">
+  <span class="waffle" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></g></svg></span>
+  <a class="brand" href="./" title="Back to the notice"><span class="logo" role="img" aria-label="tues."><img class="word" src="img/logo-word.png" alt=""><img class="dot" src="img/logo-dot.png" alt=""></span><small>Staff Mail</small></a>
+  <div class="search" aria-disabled="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</div>
+  <a class="mobile-new" href="./#reply">+ New reply</a>
+  <span class="me" aria-hidden="true">HR</span>
+</header>
+
+<nav class="tabs" aria-hidden="true"><span>Home</span><span>View</span><span>Help</span><span class="on">Message</span><span>Insert</span><span>Format text</span><span>Options</span></nav>
+<div class="ribbon" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>
+  <svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="1"/><path d="M9 4V3h6v1"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M7 3h10v6H7z"/><path d="M12 9v5M10 14h4v7h-4z"/></svg>
+  <span class="sep"></span>
+  <span class="fbox f">tues <svg viewBox="0 0 24 24" style="width:12px"><path d="m6 9 6 6 6-6"/></svg></span><span class="fbox s">12 <svg viewBox="0 0 24 24" style="width:12px"><path d="m6 9 6 6 6-6"/></svg></span>
+  <b>B</b><i>I</i><u>U</u><s>S</s>
+  <svg viewBox="0 0 24 24"><path d="m4 20 4-1 10-10-3-3L5 16z"/><path d="M3 22h18" stroke="#e8d300" stroke-width="3"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M6 18 12 4l6 14M8 13h8"/><path d="M3 22h18" stroke="#c4314b" stroke-width="3"/></svg>
+  <span class="sep"></span>
+  <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5h1v3M4 11h2l-2 3h2"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M3 6h18M10 12h11M3 18h18M3 10l4 2-4 2"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h11M3 18h18M21 10l-4 2 4 2"/></svg>
+  <span class="sep"></span>
+  <svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M7 7h4v4H7zM13 7h4v4h-4zM9 11c0 3-1 5-3 6M15 11c0 3-1 5-3 6"/></svg>
+  <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg>
 </div>
+
+<div class="wrap">
+  <aside class="rail" aria-hidden="true">
+    <svg class="on" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4.2 1.5 4.8 4"/></svg>
+    <svg viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>
+    <svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+  </aside>
+
+  <nav class="folders" aria-label="Folders">
+    <a class="new" href="./#reply"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New reply</a>
+    <div class="grp"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Favourites</div>
+    <span class="f-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>Inbox<em>2</em></span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3-8z"/><path d="M6 12h15"/></svg>Sent Items</span>
+    <a class="f-item on" href="drafts.html"><svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Drafts<em class="count"></em></a>
+    <span class="f-link">Add favourite</span>
+    <div class="grp"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Folders</div>
+    <span class="f-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>Inbox</span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m5 18 14-12"/></svg>Junk Email</span>
+    <a class="f-item on" href="drafts.html"><svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="m13 7 4 4"/></svg>Drafts<em class="count"></em></a>
+    <span class="f-item"><svg viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3-8z"/><path d="M6 12h15"/></svg>Sent Items</span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Deleted Items</span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg>Archive</span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/></svg>Notes</span>
+    <span class="f-item"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg>Conversatio…</span>
+    <span class="f-link">Create new fol…</span>
+    <div class="grp"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Groups</div>
+    <span class="f-link">New group</span>
+  </nav>
+
+  <main class="pane" id="pane"><p class="note">Loading…</p></main>
+</div>
+
+<template id="tCompose">
+  <div class="row"><span class="tobtn">To</span><span class="chip">Human Resources <span>×</span></span><span class="cc">Cc&nbsp;&nbsp;Bcc</span></div>
+  <div class="subj">Re: Dress Code Revision</div>
+  <div class="fmt" aria-hidden="true">
+    <span class="fbox f">tues <svg viewBox="0 0 24 24" style="width:12px"><path d="m6 9 6 6 6-6"/></svg></span><span class="fbox s">12 <svg viewBox="0 0 24 24" style="width:12px"><path d="m6 9 6 6 6-6"/></svg></span>
+    <b>B</b><i>I</i><u>U</u>
+    <svg viewBox="0 0 24 24"><path d="m4 20 4-1 10-10-3-3L5 16z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M6 18 12 4l6 14M8 13h8"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M10 12h11M3 18h18"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h11M3 18h18"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>
+    <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/></svg>
+  </div>
+  <div class="acts">
+    <span class="send" aria-disabled="true"><span>Send</span><span>⌄</span></span>
+    <span class="discard" aria-disabled="true">Discard</span>
+    <svg viewBox="0 0 24 24"><path d="m20 11-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+    <span class="saved"></span>
+  </div>
+  <div class="ttabs"><a class="ttab" href="drafts.html">Drafts</a><span class="ttab on"><svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/></svg>Re: Dress Code Revision <a href="drafts.html" title="Close" style="text-decoration:none;color:var(--mute)">×</a></span></div>
+  <div id="msg"></div>
+</template>
+
 <script src="db.js"></script>
 <script>
 {
-  const list = document.getElementById('list'), msg = document.getElementById('msg');
+  const pane = document.getElementById('pane');
+  const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
+  // set text with multi-word phrases kept on one line so the Tues. ligatures are never split
+  const setText = (el, text) => {
+    el.textContent = ''; let i = 0;
+    for (const m of text.matchAll(PH)) {
+      if (m.index > i) el.append(text.slice(i, m.index));
+      const s = document.createElement('span'); s.className = 'ph'; s.textContent = m[0]; el.append(s);
+      i = m.index + m[0].length;
+    }
+    if (i < text.length) el.append(text.slice(i));
+  };
+  const hhmm = d => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const ago = d => {
     const s = (Date.now() - d) / 1000;
-    if (s < 60) return 'just now';
-    if (s < 3600) return Math.floor(s / 60) + ' min ago';
-    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    if (s < 86400 && new Date().getDate() === d.getDate()) return hhmm(d);
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   };
-  TuesDB.list(100).then(rows => {
-    document.getElementById('n').textContent = rows.length || '';
-    if (!rows.length) { msg.textContent = 'No drafts yet. Be the first to reply.'; return; }
-    msg.remove();
+  const count = n => document.querySelectorAll('.count').forEach(e => { e.textContent = n || ''; });
+  const openDraft = (text, at) => {
+    pane.replaceChildren(document.getElementById('tCompose').content.cloneNode(true));
+    setText(document.getElementById('msg'), text);
+    pane.querySelector('.saved').textContent = 'Draft saved at ' + hhmm(at);
+  };
+  const failNote = t => { pane.innerHTML = '<p class="note"></p>'; pane.firstChild.textContent = t; };
+
+  const q = new URLSearchParams(location.search), id = q.get('id');
+  const m = location.hash.match(/^#m=([\w-]+)/);
+  TuesDB.list(200).then(rows => { count(rows.length); if (!id && !m) showList(rows); })
+    .catch(() => { if (!id && !m) failNote('Drafts could not be loaded. Try again in a moment.'); });
+  if (id) TuesDB.get(id).then(r => r ? openDraft(r.body, new Date(r.created_at)) : failNote('This draft could not be found.')).catch(() => failNote('This draft could not be opened.'));
+  else if (m) {
+    try { openDraft(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))), new Date()); }
+    catch { failNote('This draft could not be opened.'); }
+  }
+
+  function showList(rows) {
+    pane.innerHTML = '<div class="lhead"><h1>Drafts</h1><span></span></div><ul></ul>';
+    pane.querySelector('.lhead span').textContent = rows.length ? rows.length + ' items' : '';
+    const ul = pane.querySelector('ul');
+    if (!rows.length) { failNote('No drafts yet. Be the first to reply.'); return; }
     rows.forEach(r => {
       const li = document.createElement('li'), a = document.createElement('a');
-      a.href = 'share.html?id=' + r.id;
-      const from = document.createElement('span'); from.className = 'from'; from.textContent = 'Employee #' + String(r.id).padStart(4, '0');
-      const sub = document.createElement('span'); sub.className = 'sub';
-      const b = document.createElement('b'); b.textContent = 'Re: Dress Code Revision';
-      sub.append(b, document.createTextNode(r.body.replace(/\s+/g, ' ')));
-      const t = document.createElement('span'); t.className = 'time'; t.textContent = ago(new Date(r.created_at));
-      a.append(from, sub, t); li.append(a); list.append(li);
+      a.href = 'drafts.html?id=' + r.id;
+      a.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/></svg><span class="who"><em>[Draft]</em></span><span class="time"></span><span class="prev"></span>';
+      a.querySelector('.who').append('Re: Dress Code Revision');
+      a.querySelector('.time').textContent = ago(new Date(r.created_at));
+      setText(a.querySelector('.prev'), r.body.replace(/\s+/g, ' '));
+      li.append(a); ul.append(li);
     });
-  }).catch(() => { msg.textContent = 'Drafts could not be loaded. Try again in a moment.'; });
+  }
 }
 </script>
 </body>

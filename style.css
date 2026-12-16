@@ -115,18 +115,28 @@ h2.first{margin-top:0}
 #lock{position:fixed;inset:0;background:var(--pink);z-index:60;overflow:hidden;display:none;cursor:text}
 #lock.on{display:block}
 #lockText{position:absolute;left:0;right:0;top:0;padding:40vh 4vw 0;color:#fff;font-family:"TuesFC",monospace;text-transform:uppercase;text-align:center;font-size:var(--fit,48px);line-height:1.12;will-change:transform;white-space:nowrap}
-#lockText p{margin:0 0 .12em}
-#lock.blink{animation:blink .14s 5}
+#lockText p{margin:0 0 .06em}
+#lock.blink{animation:blink .22s 1}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 #lockTyped{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#000;font-family:"Caslon540",Georgia,serif;font-size:18px;min-height:1.4em;pointer-events:none}
 #lockTyped:not(:empty)::after{content:"";display:inline-block;width:1px;height:1em;background:#000;margin-left:2px;vertical-align:-2px}
 #lockIn{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0}
 #zw.zoomed .page{width:940px}
-body.fctheme td:last-child{padding:22px 26px}
-body.fctheme td img{max-width:250px;height:220px}
+body.fctheme td:last-child{padding:26px 8px}
+body.fctheme td img{max-width:100%;height:270px;margin:0 auto}
 #loupe .st{position:absolute;inset:0;border-radius:50%;background:no-repeat;opacity:0;transition:opacity .35s}
 #drafts{color:var(--mute);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 #drafts:hover{color:var(--ink)}
 .drop a{display:flex;padding:6px 14px;color:var(--ink);text-decoration:none}
 .drop a:hover{background:var(--ui)}
 #share:disabled{opacity:.6;cursor:progress}
+.ph{white-space:nowrap}
+/* magnifier glass from the status bar */
+#glass{border:1px solid transparent;background:none;border-radius:3px;width:26px;height:22px;margin-left:6px;cursor:pointer;color:var(--mute);vertical-align:middle;display:inline-flex;align-items:center;justify-content:center}
+#glass:hover{border-color:var(--line);background:#fff}
+#glass[aria-pressed=true]{background:#fff;border-color:var(--mute);color:var(--ink)}
+body.glass #zw{cursor:none}
+#lens{position:fixed;width:260px;height:260px;border-radius:50%;overflow:hidden;border:2px solid var(--ink);box-shadow:0 6px 20px #0004;background:#fff;pointer-events:none;display:none;z-index:45}
+#lens .in{position:absolute;left:0;top:0;transform-origin:0 0}
+#lens .in .page{box-shadow:none}
+#lens .ref{position:absolute;inset:0;background:#fff url(img/logo-dot-ref.jpg) center/130% no-repeat;opacity:0;transition:opacity .25s}

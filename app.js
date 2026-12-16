@@ -27,6 +27,7 @@ const stainImg = new Image(); stainImg.src = 'img/wed-stain-lg.jpg';
 tieImgs.forEach(img => {
   const big = new Image(); big.src = img.dataset.lg;
   const move = e => {
+    if (document.body.classList.contains('glass')) { loupe.style.display = 'none'; return; }
     const r = img.getBoundingClientRect();
     const ar = img.naturalWidth / img.naturalHeight || 1;
     let w = r.width, h = r.height;
@@ -35,7 +36,7 @@ tieImgs.forEach(img => {
     const x = (e.clientX - ox) / w, y = (e.clientY - oy) / h;
     if (x < 0 || x > 1 || y < 0 || y > 1) { loupe.style.display = 'none'; return; }
     const L = loupe.offsetWidth || 220;
-    const bw = L * 2.4, bh = bw * (big.naturalHeight / big.naturalWidth || 1);
+    const bw = L * (img.dataset.k === 'thu' ? 1.7 : 2.4), bh = bw * (big.naturalHeight / big.naturalWidth || 1);
     loupe.style.display = 'block';
     loupe.style.left = (e.clientX - L / 2) + 'px';
     loupe.style.top = (e.clientY - L / 2) + 'px';
@@ -46,11 +47,11 @@ tieImgs.forEach(img => {
       const [sx, sy] = STAIN[isFC() ? 'fc' : 'office'];
       const d = Math.hypot((x - sx) * w, (y - sy) * h);
       const o = Math.min(1, Math.max(0, (70 - d) / 45));
-      const sw = L * 2.2;
+      // the whole stain (and every word in it) fits inside the lens
+      const sw = L * 1.45;
       stainLayer.style.backgroundImage = 'url(img/wed-stain-lg.jpg)';
       stainLayer.style.backgroundSize = `${sw}px ${sw}px`;
-      // stain sits a little left of centre in the close-up; drift with the pointer around it
-      stainLayer.style.backgroundPosition = `${-(0.38 * sw - L / 2) - (x - sx) * w * 1.2}px ${-(0.45 * sw - L / 2) - (y - sy) * h * 1.2}px`;
+      stainLayer.style.backgroundPosition = `${-(0.43 * sw - L / 2)}px ${-(0.5 * sw - L / 2)}px`;
       stainLayer.style.opacity = o;
     } else stainLayer.style.opacity = 0;
   };
@@ -94,8 +95,17 @@ document.addEventListener('selectionchange', () => {
     else { w.classList.remove('fc'); w.textContent = w.dataset.from; }
   });
   // Office theme: dragging into the blank end of the document locks the screen
-  if (r && !isFC() && !locked && !lockTimer && r.intersectsNode(blank)) lockTimer = setTimeout(() => { lockTimer = 0; if (!isFC()) lock(); }, 2500);
+
 });
+
+// Office theme: letting go of a drag that reaches the blank end of the document locks the screen
+const tryLock = () => {
+  const s = getSelection();
+  if (locked || isFC() || !s.rangeCount || s.isCollapsed) return;
+  if (s.getRangeAt(0).intersectsNode(blank)) lock();
+};
+document.addEventListener('pointerup', () => setTimeout(tryLock, 0));
+document.addEventListener('touchend', () => setTimeout(tryLock, 350));   // long-press selection on phones settles after touchend
 
 // Solid pink flood
 const flood = $('#flood');
@@ -189,12 +199,91 @@ $('#zoom').addEventListener('input', e => {
   $('#zw').classList.toggle('zoomed', z > 100);
 });
 
-// Section 4: the reply body is set in the Tues. experience face (word ligatures)
+// Magnifier glass: a lens over the whole document; over the logo's period it shows the period up close
+const glassBtn = $('#glass'), lens = $('#lens'), lensIn = lens.querySelector('.in'), lensRef = lens.querySelector('.ref');
+const zw = $('#zw'), dotImg = $('.logo .dot');
+let glassOn = false, lastPt = null;
+const snap = () => {
+  const c = zw.cloneNode(true);
+  c.removeAttribute('id'); c.style.zoom = '';
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  c.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+  lensIn.style.width = zw.getBoundingClientRect().width / (parseFloat(zw.style.zoom) || 1) + 'px';
+  lensIn.replaceChildren(c);
+};
+const moveLens = (cx, cy) => {
+  const r = zw.getBoundingClientRect(), Z = parseFloat(zw.style.zoom) || 1, L = lens.offsetWidth || 260, K = 2.4 * Z;
+  // getBoundingClientRect is in zoomed pixels; convert back to the clone's own pixels
+  const ux = (cx - r.left) / Z, uy = (cy - r.top) / Z;
+  lens.style.left = cx - L / 2 + 'px'; lens.style.top = cy - L / 2 + 'px';
+  lensIn.style.transform = `translate(${L / 2 - ux * K}px, ${L / 2 - uy * K}px) scale(${K})`;
+  const d = dotImg.getBoundingClientRect(), pad = 10;
+  lensRef.style.opacity = cx > d.left - pad && cx < d.right + pad && cy > d.top - pad && cy < d.bottom + pad ? 1 : 0;
+};
+glassBtn.addEventListener('click', () => {
+  glassOn = !glassOn;
+  glassBtn.setAttribute('aria-pressed', glassOn);
+  document.body.classList.toggle('glass', glassOn);
+  if (glassOn) snap(); else lens.style.display = 'none';
+});
+zw.addEventListener('pointermove', e => {
+  if (!glassOn) return;
+  lastPt = [e.clientX, e.clientY];
+  lens.style.display = 'block';
+  moveLens(e.clientX, e.clientY);
+});
+zw.addEventListener('pointerleave', () => { lens.style.display = 'none'; });
+main.addEventListener('scroll', () => { if (glassOn && lastPt) moveLens(...lastPt); });
+$('#font').addEventListener('change', () => { if (glassOn) setTimeout(snap, 50); });
+$('#zoom').addEventListener('input', () => { if (glassOn) snap(); });
+
+// Section 4: the reply body is set in the Tues. experience face (word ligatures).
+// The body is kept as plain text and re-rendered after each edit, so every word is shaped afresh
+// (browsers otherwise reshape only the typed run and leave the ligatures unformed) and multi-word
+// phrases sit in no-wrap spans, so a line break never splits a phrase ligature.
 const body = $('#body');
+const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
+const caretAt = () => {
+  const sel = getSelection();
+  if (!sel.rangeCount || !body.contains(sel.focusNode)) return null;
+  const r = document.createRange(); r.selectNodeContents(body); r.setEnd(sel.focusNode, sel.focusOffset);
+  return r.toString().length;
+};
+const placeCaret = off => {
+  const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  let n, last = null;
+  while ((n = walk.nextNode())) { last = n; if (off <= n.data.length) { getSelection().collapse(n, off); return; } off -= n.data.length; }
+  if (last) getSelection().collapse(last, last.data.length); else getSelection().collapse(body, 0);
+};
+const render = (text = body.textContent) => {
+  const off = caretAt();
+  body.textContent = '';
+  let i = 0;
+  for (const m of text.matchAll(PH)) {
+    if (m.index > i) body.append(text.slice(i, m.index));
+    const sp = document.createElement('span'); sp.className = 'ph'; sp.textContent = m[0]; body.append(sp);
+    i = m.index + m[0].length;
+  }
+  if (i < text.length) body.append(text.slice(i));
+  if (off !== null) placeCaret(off);
+  wc();
+};
+let composing = false;
+body.addEventListener('compositionstart', () => { composing = true; });
+body.addEventListener('compositionend', () => { composing = false; render(); });
+body.addEventListener('input', e => { if (!composing && !e.isComposing) render(); });
+body.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  e.preventDefault();
+  const sel = getSelection(); if (!sel.isCollapsed) sel.deleteFromDocument();
+  const off = caretAt() ?? body.textContent.length, t = body.textContent;
+  const add = off === t.length && !t.endsWith('\n') ? '\n\n' : '\n';   // a trailing break needs a second one to show the empty line
+  render(t.slice(0, off) + add.slice(0, 1) + (add.length > 1 ? '​' : '') + t.slice(off));
+  placeCaret(off + 1);
+});
 $$('.phr span').forEach(b => b.addEventListener('click', () => {
-  const t = body.textContent;
-  body.textContent = t + (t && !/\s$/.test(t) ? ' ' : '') + b.textContent;
-  glue(); wc(); reshape();
+  const t = body.textContent.replace(/​/g, '');
+  render(t + (t && !/\s$/.test(t) ? ' ' : '') + b.textContent);
 }));
 $$('[contenteditable]').forEach(el => {
   el.addEventListener('paste', e => {
@@ -203,19 +292,7 @@ $$('[contenteditable]').forEach(el => {
   });
   el.addEventListener('input', wc);
 });
-// Chrome reshapes only the typed run, which leaves the word ligatures unformed; flip an equivalent feature setting to reshape the whole line.
-const PHRASES = /\b(as) (you) (know)\b|\b(good) (night)\b|\b(please) (sign) (here)\b|\b(paid) (in) (full)\b|\b(see) (you) (later)\b/gi;
-const glue = () => {
-  const sel = getSelection(), an = sel.anchorNode, ao = sel.anchorOffset;
-  const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-  while (walk.nextNode()) {
-    const n = walk.currentNode, t = n.data.replace(PHRASES, m => m.replace(/ /g, '\u00a0'));
-    if (t !== n.data) { n.data = t; if (n === an) sel.collapse(n, Math.min(ao, t.length)); }
-  }
-};
-let flip = false;
-const reshape = () => { flip = !flip; body.style.fontFeatureSettings = flip ? '"liga" 1' : '"liga" 1, "kern" 1'; };
-body.addEventListener('input', () => { glue(); requestAnimationFrame(reshape); });
+const bodyText = () => body.textContent.replace(/​/g, '').trim();
 
 // Share: the message travels inside the link (#m=…), no server needed
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
@@ -235,25 +312,25 @@ const sendLink = async url => {
   catch { prompt('Copy this link:', url); }
 };
 $('#share').addEventListener('click', async () => {
-  const text = body.innerText.replace(/\u00a0/g, ' ').trim().slice(0, 1200);
+  const text = bodyText().slice(0, 1200);
   if (!text) { toast('Type a message first.'); body.focus(); return; }
   if (saved.text === text) return sendLink(saved.url);
   const btn = $('#share'); btn.disabled = true;
   let url;
-  try { const row = await TuesDB.post(text); url = new URL('share.html', location.href).href + '?id=' + row.id; }
-  catch { url = new URL('share.html', location.href).href + '#m=' + enc(text); }
+  try { const row = await TuesDB.post(text); url = new URL('drafts.html', location.href).href + '?id=' + row.id; }
+  catch { url = new URL('drafts.html', location.href).href + '#m=' + enc(text); }
   btn.disabled = false;
   saved = { text, url };
   sendLink(url);
 });
 // links made before the reply page existed
-if (/^#m=/.test(location.hash)) location.replace('share.html' + location.hash);
+if (/^#m=/.test(location.hash)) location.replace('drafts.html' + location.hash);
 
 // Lock screen: types itself, scrolls by itself, opens when the slogan is typed back
 const lockEl = $('#lock'), lockText = $('#lockText'), lockTyped = $('#lockTyped'), lockIn = $('#lockIn');
 const LINE = 'Enter “All right, man. Lose the tie.”';
 const KEY = 'allrightmanlosethetie';
-let locked = false, typer = 0, scroller = 0, y = 0, lockTimer = 0;
+let locked = false, typer = 0, scroller = 0, y = 0;
 const newLine = () => { const p = document.createElement('p'); lockText.append(p); while (lockText.children.length > 24) { y -= lockText.firstChild.offsetHeight; lockText.firstChild.remove(); } return p; };
 function lock() {
   locked = true;
@@ -262,7 +339,7 @@ function lock() {
   lockText.textContent = ''; lockTyped.textContent = ''; lockIn.value = ''; y = 0;
   lockText.style.transform = '';
   lockEl.classList.add('on');
-  fit(lockText, LINE, 0.86, 120);
+  fit(lockText, LINE, 0.92, 220);
   lockIn.focus({ preventScroll: true });
   setTimeout(() => lockIn.focus({ preventScroll: true }), 50);
   let p = newLine(), i = 0;
