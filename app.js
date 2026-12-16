@@ -72,7 +72,7 @@ $('#sent').textContent = lastWorkday.toLocaleDateString('en-GB', { weekday: 'lon
 
 // Hidden lines in the blank spaces
 const blank = $('#blank');
-blank.textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');
+blank.textContent = Array(260).fill('All right, man. Lose the tie.').join(' ');
 $$('.h').forEach(el => mix(el, el.textContent));
 mix($('#flood .fc'), 'All right, man,\nLose the tie.');
 
@@ -157,13 +157,19 @@ $('#mMarks').addEventListener('click', () => { closeMenus(); marks(); });
 // Theme switch: Office / Fight Club (font, desk colour, tie photos)
 $('#font').addEventListener('change', e => {
   const fc = e.target.value === 'fc';
-  // going to Fight Club, the screen drops to black for a frame, like a lag
-  if (fc) { const b = $('#blackout'); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 110); }
-  document.body.classList.toggle('fctheme', fc);
-  page.classList.toggle('fcmode', fc);
-  pages.forEach(p => p.classList.toggle('fcmode', fc));
-  tieImgs.forEach(i => { i.src = `img/${i.dataset.k}${fc ? '-fc' : ''}.jpg`; });
-  evenPages();
+  const apply = () => {
+    document.body.classList.toggle('fctheme', fc);
+    page.classList.toggle('fcmode', fc);
+    pages.forEach(p => p.classList.toggle('fcmode', fc));
+    tieImgs.forEach(i => { i.src = `img/${i.dataset.k}${fc ? '-fc' : ''}.jpg`; });
+  };
+  if (!fc) return apply();
+  // going to Fight Club, the screen stutters and freezes like a lagging PC; the theme lands mid-stutter
+  const g = $('#glitch'), bd = document.body;
+  g.classList.remove('on'); bd.classList.remove('lag'); void g.offsetWidth;
+  g.classList.add('on'); bd.classList.add('lag');
+  setTimeout(apply, 220);
+  setTimeout(() => { g.classList.remove('on'); bd.classList.remove('lag'); }, 520);
 });
 
 // Copying carries the slogan along
@@ -175,18 +181,9 @@ document.addEventListener('copy', e => {
   e.preventDefault();
 });
 
-// Every page is as tall as the first one
+// Pages keep their own height; the last page ends a short way under the blank block
 const main = $('#main'), pages = $$('.page');
-const evenPages = () => {
-  pages.forEach(p => { p.style.minHeight = ''; });
-  const h = Math.max(...pages.map(p => p.offsetHeight));
-  pages.forEach(p => { p.style.minHeight = h + 'px'; });
-};
 pages.forEach(p => ['tl', 'tr', 'bl', 'br'].forEach(c => { const m = document.createElement('i'); m.className = 'crop ' + c; m.setAttribute('aria-hidden', 'true'); p.append(m); }));
-evenPages();
-window.addEventListener('resize', evenPages);
-document.fonts.ready.then(evenPages);
-tieImgs.forEach(i => i.addEventListener('load', evenPages));
 main.addEventListener('scroll', () => {
   const mid = main.getBoundingClientRect().top + main.clientHeight / 2;
   let n = 1;
@@ -242,29 +239,46 @@ $('#zoom').addEventListener('input', () => { if (glassOn) snap(); });
 
 // Section 4: the reply body is set in the Tues. experience face (word ligatures).
 // The body is kept as plain text and re-rendered after each edit, so every word is shaped afresh
-// (browsers otherwise reshape only the typed run and leave the ligatures unformed) and multi-word
-// phrases sit in no-wrap spans, so a line break never splits a phrase ligature.
+// (browsers otherwise reshape only the typed run and leave the ligatures unformed).
+// Multi-word phrases become one non-editable token written lowercase without spaces
+// ("asyouknow"), the form the face's own ligatures answer to. Safari measures text word by word
+// at spaces, so a ligature that spans a space gets the wrong width and overlaps its neighbours;
+// a token with no space inside is measured whole in every browser.
 const body = $('#body');
 const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
+const isAtom = n => n.nodeType === 1 && n.classList.contains('ph');
+const nodeLen = n => isAtom(n) ? n.dataset.t.length : (n.nodeType === 3 ? n.data.length : n.textContent.length);
+const serialize = () => [...body.childNodes].map(n => isAtom(n) ? n.dataset.t : n.textContent).join('');
 const caretAt = () => {
   const sel = getSelection();
   if (!sel.rangeCount || !body.contains(sel.focusNode)) return null;
-  const r = document.createRange(); r.selectNodeContents(body); r.setEnd(sel.focusNode, sel.focusOffset);
-  return r.toString().length;
+  let node = sel.focusNode, off = sel.focusOffset;
+  if (node === body) return [...body.childNodes].slice(0, off).reduce((s, n) => s + nodeLen(n), 0);
+  while (node.parentNode !== body) { node = node.parentNode; off = isAtom(node) ? nodeLen(node) : off; }
+  let s = 0;
+  for (const n of body.childNodes) { if (n === node) return s + (isAtom(n) ? nodeLen(n) : off); s += nodeLen(n); }
+  return s;
 };
 const placeCaret = off => {
-  const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-  let n, last = null;
-  while ((n = walk.nextNode())) { last = n; if (off <= n.data.length) { getSelection().collapse(n, off); return; } off -= n.data.length; }
-  if (last) getSelection().collapse(last, last.data.length); else getSelection().collapse(body, 0);
+  const sel = getSelection(), kids = [...body.childNodes];
+  for (let i = 0; i < kids.length; i++) {
+    const n = kids[i], len = nodeLen(n);
+    if (n.nodeType === 3 && off <= len) { sel.collapse(n, off); return; }
+    if (isAtom(n)) { if (off <= 0) { sel.collapse(body, i); return; } if (off <= len) { sel.collapse(body, i + 1); return; } }
+    off -= len;
+  }
+  sel.collapse(body, kids.length);
 };
-const render = (text = body.textContent) => {
+const render = (text = serialize()) => {
   const off = caretAt();
   body.textContent = '';
   let i = 0;
   for (const m of text.matchAll(PH)) {
     if (m.index > i) body.append(text.slice(i, m.index));
-    const sp = document.createElement('span'); sp.className = 'ph'; sp.textContent = m[0]; body.append(sp);
+    const sp = document.createElement('span');
+    sp.className = 'ph'; sp.contentEditable = 'false'; sp.dataset.t = m[0];
+    sp.textContent = m[0].toLowerCase().replace(/ /g, '');
+    body.append(sp);
     i = m.index + m[0].length;
   }
   if (i < text.length) body.append(text.slice(i));
@@ -279,13 +293,13 @@ body.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing) return;
   e.preventDefault();
   const sel = getSelection(); if (!sel.isCollapsed) sel.deleteFromDocument();
-  const off = caretAt() ?? body.textContent.length, t = body.textContent;
+  const t = serialize(), off = caretAt() ?? t.length;
   const add = off === t.length && !t.endsWith('\n') ? '\n\n' : '\n';   // a trailing break needs a second one to show the empty line
   render(t.slice(0, off) + add.slice(0, 1) + (add.length > 1 ? '​' : '') + t.slice(off));
   placeCaret(off + 1);
 });
 $$('.phr span').forEach(b => b.addEventListener('click', () => {
-  const t = body.textContent.replace(/​/g, '');
+  const t = serialize().replace(/​/g, '');
   render(t + (t && !/\s$/.test(t) ? ' ' : '') + b.textContent);
 }));
 $$('[contenteditable]').forEach(el => {
@@ -295,7 +309,7 @@ $$('[contenteditable]').forEach(el => {
   });
   el.addEventListener('input', wc);
 });
-const bodyText = () => body.textContent.replace(/​/g, '').trim();
+const bodyText = () => serialize().replace(/​/g, '').trim();
 
 // Share: the message travels inside the link (#m=…), no server needed
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };

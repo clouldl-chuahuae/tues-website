@@ -194,12 +194,13 @@ li svg{color:var(--off);margin-top:2px}
 {
   const pane = document.getElementById('pane');
   const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
-  // set text with multi-word phrases kept on one line so the Tues. ligatures are never split
+  // multi-word phrases are written lowercase without spaces ("asyouknow"), the form the face's
+  // ligatures answer to; a ligature across a space gets the wrong width in Safari and overlaps
   const setText = (el, text) => {
     el.textContent = ''; let i = 0;
     for (const m of text.matchAll(PH)) {
       if (m.index > i) el.append(text.slice(i, m.index));
-      const s = document.createElement('span'); s.className = 'ph'; s.textContent = m[0]; el.append(s);
+      const s = document.createElement('span'); s.className = 'ph'; s.title = m[0]; s.textContent = m[0].toLowerCase().replace(/ /g, ''); el.append(s);
       i = m.index + m[0].length;
     }
     if (i < text.length) el.append(text.slice(i));
