@@ -31,7 +31,7 @@ main{flex:1;overflow:auto;padding:28px 12px 60px;transition:background-color .4s
 body.fctheme main{background:var(--pink)}
 .page{--px:112px;--pt:100px;--pb:108px;position:relative;background:#fff;width:min(940px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:17px;line-height:1.6;caret-color:var(--pink)}
 
-.logo{position:relative;height:52px;margin:0 0 14px;--h:52px}
+.logo{position:relative;height:52px;margin:0 0 34px;--h:52px}
 .logo .word{display:block;height:100%;width:auto}
 /* dot sits where the original artwork puts it: 14875/5239 of the height to the right, bottom-aligned */
 .logo .dot{position:absolute;left:calc(var(--h) * 14875 / 5239);bottom:0;height:calc(var(--h) * 788 / 5239);width:auto}
@@ -140,7 +140,7 @@ body.glass #zw{cursor:none}
 #lens .in{position:absolute;left:0;top:0;transform-origin:0 0}
 #lens .in .page{box-shadow:none}
 #lens .ref{position:absolute;inset:0;background:#fff url(img/logo-dot-ref.jpg) center/130% no-repeat;opacity:0;transition:opacity .25s}
-/* switching to Fight Club: the screen stutters like a lagging PC */
+/* switching to Fight Club: pink bars stutter across the screen like a lagging PC */
 #glitch{position:fixed;inset:0;z-index:80;display:none;pointer-events:none}
 #glitch.on{display:block;animation:gbars .5s steps(1,end) 1}
 @keyframes gbars{
@@ -153,15 +153,6 @@ body.glass #zw{cursor:none}
 72%{background:linear-gradient(transparent 0 30%,#FF008E 30% 31%,transparent 31%)}
 84%{background:none}}
 body.lag{cursor:progress}
-body.lag main{animation:jolt .5s steps(1,end) 1;pointer-events:none}
-@keyframes jolt{
-0%{transform:translate(-9px,0)}
-12%{transform:translate(7px,-4px) skewX(-3deg)}
-24%{transform:translate(0,0)}
-44%{transform:translate(-14px,3px)}
-52%{transform:translate(4px,0) skewX(2deg)}
-64%{transform:none}
-76%{transform:translate(8px,-2px)}
-88%{transform:none}}
+body.lag main{pointer-events:none}
 /* Fight Club: no hover close-up on the tie photos */
 body.fctheme td img{cursor:default}

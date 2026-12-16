@@ -164,7 +164,7 @@ $('#font').addEventListener('change', e => {
     tieImgs.forEach(i => { i.src = `img/${i.dataset.k}${fc ? '-fc' : ''}.jpg`; });
   };
   if (!fc) return apply();
-  // going to Fight Club, the screen stutters and freezes like a lagging PC; the theme lands mid-stutter
+  // going to Fight Club, pink bars stutter over a frozen screen like a lagging PC; the theme lands mid-stutter
   const g = $('#glitch'), bd = document.body;
   g.classList.remove('on'); bd.classList.remove('lag'); void g.offsetWidth;
   g.classList.add('on'); bd.classList.add('lag');
