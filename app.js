@@ -2,48 +2,42 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-// Wrap text in one span per letter so the four ZXX styles alternate.
-const mix = (el, text) => {
-  el.classList.add('fc');
-  el.textContent = '';
-  for (const ch of text) {
-    const s = document.createElement('span');
-    s.textContent = ch;
-    el.append(s);
-  }
-};
+// Set text in the Tues Fight Club mix face (its calt picks one of four ZXX styles per letter).
+const mix = (el, text) => { el.classList.add('fc'); el.textContent = text; };
 
-// Tie schedule (Mon.–Fri.)
+// Tie schedule (Mon.–Fri.). Office and Fight Club themes show different photos.
 const days = [
   ['Mon.', 'mon', 'Regimental stripe tie', 'Navy'],
-  ['Tues.', 'tue', 'Diagonal jacquard tie', 'Charcoal'],
-  ['Wed.', 'wed', 'Micro pattern tie', 'Black'],
-  ['Thurs.', 'thu', 'Monogram foulard tie', 'Slate blue'],
-  ['Fri.', 'fri', 'Letter print tie', 'Black']];
+  ['Tues.', 'tue', 'Diagonal jacquard tie', 'Black'],
+  ['Wed.', 'wed', 'Monogram foulard tie', 'Slate blue'],
+  ['Thurs.', 'thu', 'Letter print tie', 'Black, with tie bar'],
+  ['Fri.', 'fri', 'Micro pattern tie', 'Charcoal']];
 $('#days tbody').innerHTML = days.map(([d, f, n, c]) =>
-  `<tr><td>${d}</td><td>${n}<br><span class="cap">${c}, 100% silk</span></td><td><img src="img/${f}.jpg" data-lg="img/${f}-lg.jpg" alt="${n}" loading="lazy"></td></tr>`).join('');
+  `<tr><td>${d}</td><td>${n}<br><span class="cap">${c}, 100% silk</span></td><td><img src="img/${f}.jpg" data-k="${f}" data-lg="img/${f}-lg.jpg" alt="${n}"></td></tr>`).join('');
+const tieImgs = $$('#days img');
+// warm the cache for the other theme and the close-ups
+days.forEach(([, f]) => { new Image().src = `img/${f}-fc.jpg`; });
 
-// Loupe: look closer at the pattern
+// Loupe: a close-up of the weave, panned by the pointer position on the tie
 const loupe = $('#loupe');
-const Z = 3.2;
-$$('#days img').forEach(img => {
+tieImgs.forEach(img => {
   const big = new Image(); big.src = img.dataset.lg;
   const move = e => {
     const r = img.getBoundingClientRect();
-    // object-fit: contain -> find drawn area
     const ar = img.naturalWidth / img.naturalHeight || 1;
     let w = r.width, h = r.height;
-    if (ar > 1) h = w / ar; else w = h * ar;
+    if (ar > w / h) h = w / ar; else w = h * ar;
     const ox = r.left + (r.width - w) / 2, oy = r.top + (r.height - h) / 2;
     const x = (e.clientX - ox) / w, y = (e.clientY - oy) / h;
     if (x < 0 || x > 1 || y < 0 || y > 1) { loupe.style.display = 'none'; return; }
-    const L = loupe.offsetWidth || 220, bw = w * Z, bh = h * Z;
+    const L = loupe.offsetWidth || 220;
+    const bw = L * 2.4, bh = bw * (big.naturalHeight / big.naturalWidth || 1);
     loupe.style.display = 'block';
     loupe.style.left = (e.clientX - L / 2) + 'px';
     loupe.style.top = (e.clientY - L / 2) + 'px';
     loupe.style.backgroundImage = `url(${img.dataset.lg})`;
     loupe.style.backgroundSize = `${bw}px ${bh}px`;
-    loupe.style.backgroundPosition = `${-(x * bw - L / 2)}px ${-(y * bh - L / 2)}px`;
+    loupe.style.backgroundPosition = `${-x * (bw - L)}px ${-y * (bh - L)}px`;
   };
   img.addEventListener('pointermove', move);
   img.addEventListener('pointerdown', move);
@@ -54,16 +48,14 @@ $$('#days tbody tr').forEach(tr => tr.addEventListener('click', () => {
   tr.classList.toggle('picked');
 }));
 
-// Date
 // Notice and Jack's reply share the previous working day (Mon–Fri only)
 const lastWorkday = (() => { const d = new Date(Date.now() - 864e5); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return d; })();
 $('#date').textContent = lastWorkday.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+$('#sent').textContent = lastWorkday.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', 18:12';
 
-// Sent line of the forwarded reply: yesterday, 6:12 PM
-{ const d = lastWorkday; $('#sent').textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ', 18:12'; }
-
-// Hidden lines in the blank spaces, set in the mixed ZXX face
-$('#blank').textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');
+// Hidden lines in the blank spaces
+const blank = $('#blank');
+blank.textContent = Array(36).fill('All right, man. Lose the tie.').join(' ');
 $$('.h').forEach(el => mix(el, el.textContent));
 mix($('#flood .fc'), $('#flood .fc').textContent);
 
@@ -75,6 +67,7 @@ wc();
 // Swap words: replaced in place while they are inside the selection
 const swaps = $$('.swap');
 swaps.forEach(w => { w.dataset.from = w.textContent; });
+const isFC = () => document.body.classList.contains('fctheme');
 document.addEventListener('selectionchange', () => {
   const s = getSelection();
   const r = s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : null;
@@ -83,9 +76,10 @@ document.addEventListener('selectionchange', () => {
     if (on === w.classList.contains('sel')) return;
     w.classList.toggle('sel', on);
     if (on) mix(w, w.dataset.to);
-    else if (page.classList.contains('fcmode')) mix(w, w.dataset.from);
     else { w.classList.remove('fc'); w.textContent = w.dataset.from; }
   });
+  // Office theme: dragging into the blank end of the document locks the screen
+  if (r && !isFC() && !locked && r.intersectsNode(blank)) lock();
 });
 
 // Solid pink flood
@@ -98,6 +92,7 @@ const fill = (x, y) => {
 };
 flood.addEventListener('click', () => flood.classList.remove('on'));
 document.addEventListener('keydown', e => {
+  if (locked) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a' && !e.target.closest('[contenteditable]')) {
     e.preventDefault();
     fill('50%', '50%');
@@ -124,22 +119,15 @@ const marks = () => { const v = document.body.classList.toggle('marks'); bm.setA
 bm.addEventListener('click', marks);
 $('#mMarks').addEventListener('click', () => { closeMenus(); marks(); });
 
-// Font switch: Office / Fight Club
-const fcOn = root => {
-  root.classList.add('fcmode');
-  swaps.forEach(w => { if (!w.classList.contains('sel')) mix(w, w.dataset.from); });
-  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: n => n.parentElement.closest('.fc,[contenteditable],.dot,.swap,script') || !n.data.trim()
-      ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
-  const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
-  nodes.forEach(n => { const w = document.createElement('span'); w.className = 'fcw'; mix(w, n.data); n.replaceWith(w); });
-};
-const fcOff = root => {
-  root.classList.remove('fcmode');
-  $$('.fcw').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));
-  swaps.forEach(w => { if (!w.classList.contains('sel')) { w.classList.remove('fc'); w.textContent = w.dataset.from; } });
-};
-$('#font').addEventListener('change', e => { e.target.value === 'fc' ? fcOn(page) : fcOff(page); evenPages(); });
+// Theme switch: Office / Fight Club (font, desk colour, tie photos)
+$('#font').addEventListener('change', e => {
+  const fc = e.target.value === 'fc';
+  document.body.classList.toggle('fctheme', fc);
+  page.classList.toggle('fcmode', fc);
+  pages.forEach(p => p.classList.toggle('fcmode', fc));
+  tieImgs.forEach(i => { i.src = `img/${i.dataset.k}${fc ? '-fc' : ''}.jpg`; });
+  evenPages();
+});
 
 // Copying carries the slogan along
 document.addEventListener('copy', e => {
@@ -151,19 +139,17 @@ document.addEventListener('copy', e => {
 });
 
 // Every page is as tall as the first one
+const main = $('#main'), pages = $$('.page');
 const evenPages = () => {
   pages.forEach(p => { p.style.minHeight = ''; });
   const h = Math.max(...pages.map(p => p.offsetHeight));
   pages.forEach(p => { p.style.minHeight = h + 'px'; });
 };
-
-// Page indicator follows scrolling
-const main = $('#main'), pages = $$('.page');
 pages.forEach(p => ['tl', 'tr', 'bl', 'br'].forEach(c => { const m = document.createElement('i'); m.className = 'crop ' + c; m.setAttribute('aria-hidden', 'true'); p.append(m); }));
 evenPages();
 window.addEventListener('resize', evenPages);
 document.fonts.ready.then(evenPages);
-$$('#days img').forEach(i => i.addEventListener('load', evenPages));
+tieImgs.forEach(i => i.addEventListener('load', evenPages));
 main.addEventListener('scroll', () => {
   const mid = main.getBoundingClientRect().top + main.clientHeight / 2;
   let n = 1;
@@ -171,18 +157,22 @@ main.addEventListener('scroll', () => {
   $('#pg').textContent = n;
 });
 
-// Zoom
+// Zoom: past 200% the logo's period grows so its slogan can be read
+const logo = $('.logo');
 $('#zoom').addEventListener('input', e => {
-  $('#zw').style.zoom = e.target.value / 100;
-  $('#zv').textContent = e.target.value + '%';
+  const z = +e.target.value;
+  $('#zw').style.zoom = z / 100;
+  $('#zv').textContent = z + '%';
+  logo.style.setProperty('--dot', 1 + Math.max(0, (z - 200) / 200) * 3);
+  $('#zw').classList.toggle('zoomed', z > 100);
 });
 
-// Section 4: frame only. Phrases insert plain text; typeface reactions come with the Tues. font.
+// Section 4: the reply body is set in the Tues. experience face (word ligatures)
 const body = $('#body');
 $$('.phr span').forEach(b => b.addEventListener('click', () => {
   const t = body.textContent;
   body.textContent = t + (t && !/\s$/.test(t) ? ' ' : '') + b.textContent;
-  wc();
+  wc(); reshape();
 }));
 $$('[contenteditable]').forEach(el => {
   el.addEventListener('paste', e => {
@@ -191,4 +181,84 @@ $$('[contenteditable]').forEach(el => {
   });
   el.addEventListener('input', wc);
 });
+// Chrome reshapes only the typed run, which leaves the word ligatures unformed; flip an equivalent feature setting to reshape the whole line.
+let flip = false;
+const reshape = () => { flip = !flip; body.style.fontFeatureSettings = flip ? '"liga" 1' : '"liga" 1, "kern" 1'; };
+body.addEventListener('input', () => requestAnimationFrame(reshape));
+
+// Share: the message travels inside the link (#m=…), no server needed
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); };
+const enc = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+$('#share').addEventListener('click', async () => {
+  const text = body.innerText.trim().slice(0, 1200);
+  if (!text) { toast('Type a message first.'); body.focus(); return; }
+  const url = location.origin + location.pathname + '#m=' + enc(text);
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Re: Dress Code Revision', url }); return; } catch (err) { if (err.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it anywhere.'); }
+  catch { prompt('Copy this link:', url); }
+});
+{
+  const m = location.hash.match(/^#m=([\w-]+)/);
+  if (m) {
+    try {
+      body.textContent = dec(m[1]);
+      $('#shared').hidden = false;
+      wc();
+      document.fonts.ready.then(() => { evenPages(); body.closest('.form').scrollIntoView({ block: 'center' }); });
+    } catch { /* broken link: leave the form empty */ }
+  }
+}
+
+// Lock screen: types itself, scrolls by itself, opens when the slogan is typed back
+const lockEl = $('#lock'), lockText = $('#lockText'), lockTyped = $('#lockTyped'), lockIn = $('#lockIn');
+const LINE = 'Enter “All right, man. Lose the tie.”';
+const KEY = 'allrightmanlosethetie';
+let locked = false, typer = 0, scroller = 0, y = 0;
+const newLine = () => { const p = document.createElement('p'); lockText.append(p); while (lockText.children.length > 24) { y -= lockText.firstChild.offsetHeight; lockText.firstChild.remove(); } return p; };
+function lock() {
+  locked = true;
+  getSelection().removeAllRanges();
+  flood.classList.remove('on');
+  lockText.textContent = ''; lockTyped.textContent = ''; lockIn.value = ''; y = 0;
+  lockText.style.transform = '';
+  lockEl.classList.add('on');
+  lockIn.focus({ preventScroll: true });
+  setTimeout(() => lockIn.focus({ preventScroll: true }), 50);
+  let p = newLine(), i = 0;
+  typer = setInterval(() => {
+    const ch = LINE[i++], r = Math.random();
+    if (r < 0.55) p.append(ch);
+    else { const s = document.createElement('span'); s.textContent = ch; s.style.fontFeatureSettings = `"ss0${1 + Math.floor((r - 0.55) / 0.15)}" 1`; p.append(s); }
+    if (i >= LINE.length) { p = newLine(); i = 0; }
+  }, 70);
+  // drift downward on its own: keep the newest line in view, a little slower than the typing
+  const step = () => {
+    const target = Math.max(0, lockText.scrollHeight - innerHeight * 0.62);
+    y += Math.min(1.1, Math.max(0, target - y) * 0.02 + 0.25);
+    if (y > target) y = target;
+    lockText.style.transform = `translateY(${-y}px)`;
+    scroller = requestAnimationFrame(step);
+  };
+  scroller = requestAnimationFrame(step);
+}
+function unlock() {
+  locked = false;
+  clearInterval(typer); cancelAnimationFrame(scroller);
+  lockEl.classList.remove('on');
+  lockIn.blur();
+}
+lockIn.addEventListener('input', () => {
+  lockTyped.textContent = lockIn.value.slice(-40);
+  if (lockIn.value.toLowerCase().replace(/[^a-z]/g, '').includes(KEY)) setTimeout(unlock, 250);
+});
+lockEl.addEventListener('pointerdown', e => { e.preventDefault(); lockIn.focus({ preventScroll: true }); });
+['wheel', 'touchmove'].forEach(t => lockEl.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('keydown', e => {
+  if (!locked) return;
+  if (document.activeElement !== lockIn) lockIn.focus({ preventScroll: true });
+  if (['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '].includes(e.key) && e.target !== lockIn) e.preventDefault();
+}, true);
 }
