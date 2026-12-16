@@ -31,7 +31,7 @@ main{flex:1;overflow:auto;padding:28px 12px 60px;transition:background-color .4s
 body.fctheme main{background:var(--pink)}
 .page{--px:112px;--pt:100px;--pb:108px;position:relative;background:#fff;width:min(940px,100%);margin:0 auto;padding:var(--pt) var(--px) var(--pb);box-shadow:0 1px 3px #0003;font-family:"Caslon540",Georgia,serif;font-size:17px;line-height:1.6;caret-color:var(--pink)}
 
-.logo{position:relative;height:52px;margin:0 0 34px;--h:52px}
+.logo{position:relative;height:52px;margin:0 0 14px;--h:52px}
 .logo .word{display:block;height:100%;width:auto}
 /* dot sits where the original artwork puts it: 14875/5239 of the height to the right, bottom-aligned */
 .logo .dot{position:absolute;left:calc(var(--h) * 14875 / 5239);bottom:0;height:calc(var(--h) * 788 / 5239);width:auto}
@@ -122,7 +122,7 @@ h2.first{margin-top:0}
 #lockTyped:not(:empty)::after{content:"";display:inline-block;width:1px;height:1em;background:#000;margin-left:2px;vertical-align:-2px}
 #lockIn{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0}
 #zw.zoomed .page{width:940px}
-body.fctheme td:last-child{padding:26px 8px}
+body.fctheme td:last-child{padding:44px 30px}
 body.fctheme td img{max-width:100%;height:270px;margin:0 auto}
 #loupe .st{position:absolute;inset:0;border-radius:50%;background:no-repeat;opacity:0;transition:opacity .35s}
 #drafts{color:var(--mute);font-size:12px;text-decoration:underline;text-underline-offset:3px}
@@ -144,11 +144,11 @@ body.glass #zw{cursor:none}
 #glitch{position:fixed;inset:0;z-index:80;display:none;pointer-events:none}
 #glitch.on{display:block;animation:gbars .5s steps(1,end) 1}
 @keyframes gbars{
-0%{background:linear-gradient(transparent 0 18%,#000 18% 21%,transparent 21% 62%,#FF008E 62% 63.5%,transparent 63.5%)}
+0%{background:linear-gradient(transparent 0 18%,#FF008E 18% 21%,transparent 21% 62%,#FF008E 62% 63.5%,transparent 63.5%)}
 14%{background:none}
-24%{background:linear-gradient(transparent 0 40%,#FF008E 40% 47%,transparent 47% 81%,#000 81% 82%,transparent 82%)}
-36%{background:#000}
-44%{background:linear-gradient(transparent 0 8%,#000 8% 9%,transparent 9% 55%,#000 55% 66%,transparent 66%)}
+24%{background:linear-gradient(transparent 0 40%,#FF008E 40% 47%,transparent 47% 81%,#FF008E 81% 82%,transparent 82%)}
+36%{background:#FF008E}
+44%{background:linear-gradient(transparent 0 8%,#FF008E 8% 9%,transparent 9% 55%,#FF008E 55% 66%,transparent 66%)}
 60%{background:none}
 72%{background:linear-gradient(transparent 0 30%,#FF008E 30% 31%,transparent 31%)}
 84%{background:none}}
