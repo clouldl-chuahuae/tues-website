@@ -33,6 +33,10 @@ body.fctheme main{background:var(--pink)}
 
 .logo{position:relative;left:-3px;height:52px;margin:0 0 24px;--h:52px}
 .logo .word{display:block;height:100%;width:auto}
+/* Fight Club theme: the logotype is reset in the Fight Club face */
+.logo .fcword{display:none;font-size:calc(var(--h) * 1.25);line-height:var(--h);height:var(--h);color:#000;white-space:nowrap}
+body.fctheme .logo .word,body.fctheme .logo .dot{display:none}
+body.fctheme .logo .fcword{display:block}
 /* dot sits where the original artwork puts it: 14875/5239 of the height to the right, bottom-aligned */
 .logo .dot{position:absolute;left:calc(var(--h) * 14875 / 5239);bottom:0;height:calc(var(--h) * 788 / 5239);width:auto}
 .memo{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 72px;font-size:16px;border-bottom:1.5px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
