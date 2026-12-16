@@ -25,7 +25,7 @@ button,select,input{font:inherit;color:inherit}
 .rib button{border:1px solid transparent;background:none;min-width:30px;height:30px;border-radius:3px;cursor:pointer}
 .rib button:hover{border-color:var(--line);background:#fff}
 .rib select.inert{pointer-events:none}
-.rib select{height:30px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 6px}
+.rib select{height:30px;border:1px solid var(--line);border-radius:2px;padding:0 26px 0 8px;-webkit-appearance:none;appearance:none;color:inherit;font:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23444' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 9px center}
 
 main{flex:1;overflow:auto;padding:28px 12px 60px;transition:background-color .4s}
 body.fctheme main{background:var(--pink)}
