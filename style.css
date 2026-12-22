@@ -160,3 +160,14 @@ body.lag{cursor:progress}
 body.lag main{pointer-events:none}
 /* Fight Club: no hover close-up on the tie photos */
 body.fctheme td img{cursor:default}
+
+/* phones: nothing may stick out sideways, so the page never drifts left and right */
+@media(max-width:600px){
+html,body{overflow-x:hidden;overscroll-behavior-x:none}
+main{overscroll-behavior-x:none}
+#zw:not(.zoomed){overflow-x:hidden}
+.crop{display:none}
+.page{overflow-wrap:anywhere}
+body.fctheme td:last-child{padding:14px 2px}
+body.fctheme td img{width:100%;height:auto;max-height:240px}
+}

@@ -245,7 +245,7 @@ $('#zoom').addEventListener('input', () => { if (glassOn) snap(); });
 // at spaces, so a ligature that spans a space gets the wrong width and overlaps its neighbours;
 // a token with no space inside is measured whole in every browser.
 const body = $('#body');
-const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
+const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later|follow up)\b/gi;
 const isAtom = n => n.nodeType === 1 && n.classList.contains('ph');
 const nodeLen = n => isAtom(n) ? n.dataset.t.length : (n.nodeType === 3 ? n.data.length : n.textContent.length);
 const serialize = () => [...body.childNodes].map(n => isAtom(n) ? n.dataset.t : n.textContent).join('');

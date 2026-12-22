@@ -193,7 +193,7 @@ li svg{color:var(--off);margin-top:2px}
 <script>
 {
   const pane = document.getElementById('pane');
-  const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later)\b/gi;
+  const PH = /\b(?:as you know|good night|please sign here|paid in full|see you later|follow up)\b/gi;
   // multi-word phrases are written lowercase without spaces ("asyouknow"), the form the face's
   // ligatures answer to; a ligature across a space gets the wrong width in Safari and overlaps
   const setText = (el, text) => {
