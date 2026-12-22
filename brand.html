@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tues_Brand_Story_FINAL.docx</title>
+<meta name="description" content="tues. Brand Story">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tues. Brand Story">
+<meta property="og:image" content="https://tues-website.vercel.app/img/brand/1.jpg">
+<link rel="preload" href="fonts/caslon540.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<style>
+.story{padding:0 0 40px;width:min(940px,100%)}
+.story img{display:block;width:100%;height:auto;margin:0 0 10px}
+.story .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.story .pair img{margin:0;height:100%;object-fit:cover;aspect-ratio:3/2}
+.story .crop2{aspect-ratio:16/9;object-fit:cover}
+.story .intro{padding:40px 40px 220px}
+.story .intro .logo{margin:0 0 24px;left:0}
+.story .intro p{max-width:600px;font-size:15px;line-height:1.5;margin:0 0 18px}
+.story .say{text-align:center;font-size:17px;line-height:1.55;margin:0;padding:50px 24px 110px}
+.story .say.tight{padding:150px 24px 40px}
+.story .say.gift{padding:190px 24px 30px}
+.story .copy{padding:6px 24px 0;font-size:18px}
+@media(max-width:600px){.story .intro{padding:28px 18px 90px}.story .intro p{font-size:14px}.story .say{font-size:15px;padding:36px 16px 60px}.story .say.tight,.story .say.gift{padding:80px 16px 28px}.story .pair{gap:6px}}
+</style>
+</head>
+<body>
+<div class="bar title"><span>Tues_Brand_Story_FINAL.docx · Document Editor</span><span>Saved</span></div>
+<nav class="bar menu" id="menu">
+  <div><span>File</span><div class="drop"><span>New</span><a class="on" href="./">Dress Code Revision</a><a class="on" href="brand.html">Brand Story</a><a class="on" href="drafts.html">Open Drafts</a><span>Save</span><span>Print</span></div></div>
+  <div><span>Edit</span><div class="drop"><span>Undo</span><span>Cut</span><span>Copy</span><span>Select All<em>Ctrl+A</em></span></div></div>
+  <div><span>View</span><div class="drop"><span>Print Layout</span><span>Show/Hide ¶</span><span>Ruler</span></div></div>
+  <div><span>Insert</span><div class="drop"><span>Picture</span><span>Table</span><span>Cross-reference</span></div></div>
+  <div><span>Format</span><div class="drop"><span>Font</span><span>Paragraph</span><span>Styles</span></div></div>
+  <div><span>Tools</span><div class="drop"><span>Spelling &amp; Grammar</span><span>Word Count</span></div></div>
+  <div><span>Help</span><div class="drop"><span>About</span></div></div>
+</nav>
+<div class="bar rib">
+  <div class="g"><select aria-label="Font" class="inert" tabindex="-1"><option>Office</option></select><select aria-label="Size" class="inert" tabindex="-1"><option>12</option></select></div>
+  <div class="g"><button title="Bold"><b>B</b></button><button title="Italic"><i>I</i></button><button title="Underline"><u>U</u></button></div>
+  <div class="g"><button title="Show/Hide ¶">¶</button></div>
+  <div class="g"><select aria-label="Style" class="inert" tabindex="-1"><option>Normal</option></select></div>
+</div>
+<main id="main">
+<article class="page story">
+  <img src="img/brand/1.jpg" alt="">
+  <section class="intro">
+    <div class="logo" role="img" aria-label="tues."><img class="word" src="img/logo-word.png" alt=""><img class="dot" src="img/logo-dot.png" alt=""></div>
+    <p>tues. is a tie brand that reinterprets the necktie as a symbol of social norms and conformity, offering moments of personal rebellion and freedom within the conventions of everyday life.</p>
+    <p>Every morning, as people tighten their ties, they conceal their individuality and desires to conform to society’s expectations. tues. views this everyday routine as a form of “cosplaying normality.” Beneath the respectable and ordinary appearance lies a quiet sense of rebellion and a personal longing for freedom.</p>
+  </section>
+  <img class="crop2" src="img/brand/2.jpg" alt="">
+  <img src="img/brand/3.jpg" alt="">
+  <p class="say">Inspired by the film Fight Club, tues. embodies two contrasting identities in a single tie: “Office,”<br>the self that conforms to social expectations, and “Fight Club,”<br>the self that expresses suppressed desires and unfiltered thoughts.</p>
+  <div class="pair"><img src="img/brand/4.jpg" alt=""><img src="img/brand/5.jpg" alt=""></div>
+  <img src="img/brand/6.jpg" alt="">
+  <p class="say tight">Page by page, nothing goes unreviewed.<br>Width, color, knot. At TUES., nothing slips through.</p>
+  <img src="img/brand/7.jpg" alt="">
+  <div class="pair"><img src="img/brand/8.jpg" alt=""><img src="img/brand/9.jpg" alt=""></div>
+  <p class="say gift">Monday to Friday.<br>A gift for the diligent you.</p>
+  <img src="img/brand/10.jpg" alt="">
+  <img src="img/brand/11.jpg" alt="">
+  <p class="copy">©2026 Tues.</p>
+</article>
+</main>
+<div class="bar status"><span>Page 1 of 1 · English (US)</span><span>100%</span></div>
+<script>
+const menu=document.getElementById('menu'),close=()=>menu.querySelectorAll('.open').forEach(m=>m.classList.remove('open'));
+menu.addEventListener('click',e=>{if(e.target.closest('.drop'))return;const t=e.target.closest('#menu > div'),w=t&&t.classList.contains('open');close();if(t&&!w)t.classList.add('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))close()});
+</script>
+</body>
+</html>
