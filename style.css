@@ -170,4 +170,5 @@ main{overscroll-behavior-x:none}
 .page{overflow-wrap:anywhere}
 body.fctheme td:last-child{padding:14px 2px}
 body.fctheme td img{width:100%;height:auto;max-height:240px}
+body.fctheme td img[data-k=thu]{width:68%}
 }
