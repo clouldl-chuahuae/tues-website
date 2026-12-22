@@ -11,19 +11,19 @@
 <link rel="preload" href="fonts/caslon540.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <style>
-.story{padding:0 0 40px;width:min(940px,100%)}
-.story img{display:block;width:100%;height:auto;margin:0 0 10px}
-.story .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.story{padding:0 0 110px;width:min(940px,100%)}
+.story img{display:block;width:100%;height:auto;margin:0 0 5px}
+.story .pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 5px}
 .story .pair img{margin:0;height:100%;object-fit:cover;aspect-ratio:3/2}
 .story .crop2{aspect-ratio:16/9;object-fit:cover}
 .story .intro{padding:40px 40px 220px}
-.story .intro .logo{margin:0 0 24px;left:0}
+.story img.brandlogo{width:auto;height:52px;margin:0 0 24px}
 .story .intro p{max-width:600px;font-size:15px;line-height:1.5;margin:0 0 18px}
-.story .say{text-align:center;font-size:17px;line-height:1.55;margin:0;padding:50px 24px 110px}
-.story .say.tight{padding:150px 24px 40px}
+.story .say{text-align:center;font-size:13px;line-height:1.35;margin:0;padding:34px 24px 100px}
+.story .say.tight{padding:130px 24px 30px}
 .story .say.gift{padding:190px 24px 30px}
-.story .copy{padding:6px 24px 0;font-size:18px}
-@media(max-width:600px){.story .intro{padding:28px 18px 90px}.story .intro p{font-size:14px}.story .say{font-size:15px;padding:36px 16px 60px}.story .say.tight,.story .say.gift{padding:80px 16px 28px}.story .pair{gap:6px}}
+.story .copy{padding:10px 24px 0;font-size:18px}
+@media(max-width:600px){.story{padding-bottom:70px}.story .intro{padding:28px 18px 90px}.story .intro p{font-size:14px}.story img.brandlogo{height:38px}.story .say{font-size:12px;padding:26px 16px 60px}.story .say.tight,.story .say.gift{padding:80px 16px 24px}.story .pair{gap:4px}.story .intro br{display:none}}
 </style>
 </head>
 <body>
@@ -47,9 +47,9 @@
 <article class="page story">
   <img src="img/brand/1.jpg" alt="">
   <section class="intro">
-    <div class="logo" role="img" aria-label="tues."><img class="word" src="img/logo-word.png" alt=""><img class="dot" src="img/logo-dot.png" alt=""></div>
+    <img class="brandlogo" src="img/logo-full.png" alt="tues.">
     <p>tues. is a tie brand that reinterprets the necktie as a symbol of social norms and conformity, offering moments of personal rebellion and freedom within the conventions of everyday life.</p>
-    <p>Every morning, as people tighten their ties, they conceal their individuality and desires to conform to society’s expectations. tues. views this everyday routine as a form of “cosplaying normality.” Beneath the respectable and ordinary appearance lies a quiet sense of rebellion and a personal longing for freedom.</p>
+    <p>Every morning, as people tighten their ties, they conceal their individuality and desires to conform to society’s expectations. tues. views this everyday routine as a form of “cosplaying normality.” Beneath the respectable and ordinary appearance lies a quiet sense of rebellion<br>and a personal longing for freedom.</p>
   </section>
   <img class="crop2" src="img/brand/2.jpg" alt="">
   <img src="img/brand/3.jpg" alt="">
